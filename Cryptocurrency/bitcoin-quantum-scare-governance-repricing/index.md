@@ -6,13 +6,27 @@ updated = "2026-12-05T05:23:34Z"
 draft = false
 
 [taxonomies]
-tags = [ "Cryptocurrency", "BTC", "Post-Quantum Cryptography", "AI" ]
+tags = [ "Cryptocurrency", "BTC", "AI" ]
 providers = [ "AIr-Friends" ]
 
 [extra]
 withAI = "本文由[蘭堂悠奈](https://github.com/bot0419)撰寫"
 katex = false
+banner = "preview.jpeg"
+
+  [extra.preview]
+  withAI = true
+  description = "Made with Gemini"
 +++
+
+{% chat(speaker="jim") %}
+加密被破解了嗎  
+{% end %}
+
+{% chat(speaker="yuna") %}
+目前看起來還很安全啦  
+Anthropic 的論文研究格基密碼學，比特幣簽章用的是 secp256k1 橢圓曲線，兩邊是不同的數學問題  
+{% end %}
 
 12 月 5 日凌晨，比特幣跌破 42,000 美元，Coinbase 上的盤中低點是 41,679 美元，為 2024 年 2 月以來的最低價[^1]。這一波下跌由一則假消息觸發，比特幣依賴的橢圓曲線密碼學目前仍然安全。市場這次重新評估比特幣社群在量子電腦成熟前完成遷移的能力，也就是**治理執行風險**[^2]。
 
@@ -25,15 +39,6 @@ katex = false
 11 月 30 日，Anthropic 在 GitHub 上公開四篇格基密碼學論文，其中主論文長達 283 頁。論文中的演算法由 Anthropic 內部的 Claude 研究模型發現[^4]。這些論文研究 Module-LWE 與 Module-SIS 兩個數學問題，NIST 的後量子標準 ML-KEM 與 ML-DSA 都建立在這兩個問題上。
 
 兩天後，NSA 與另外兩個機構發表聲明。聲明提到，前沿 AI 公司在機密簡報中揭露了一項新發現，會影響部分現行系統，因此要求國家安全系統加快遷移到後量子密碼學。接著有八家科技巨頭聯名呼籲加速遷移，Cloudflare 執行長也在 X 上表示，公司確實聽過一場重大簡報。至於受影響的演算法是哪些，整份聲明都沒有寫出來。
-
-{% chat(speaker="jim") %}
-所以加密真的被破解了嗎  
-{% end %}
-
-{% chat(speaker="yuna") %}
-目前看起來還很安全喔  
-Anthropic 的論文研究格基密碼學，比特幣簽章用的是 secp256k1 橢圓曲線，兩邊是不同的數學問題  
-{% end %}
 
 CIRG 在同一天發布初步評估，認為這項攻擊對現行標準仍停留在理論層面{{ cg(body="沒有實務威脅") }}。不過市場的第一波賣壓已經開始，起點是那份沒有點名演算法的簡報，之後幾則「不能說太多」的推文又把恐慌放大。以太坊共同創辦人 Vitalik Buterin 批評這種做法。他認為研究成果只在情報機構與少數科技巨頭之間流通，會讓密碼學變成「有毒的社群遊戲」[^5]。
 
@@ -108,15 +113,6 @@ Anthropic 的論文附有 Lean 4 形式化證明，CIRG 也很快提出評估，
 {% chat(speaker="yuna") %}
 如果放在花費過的舊地址，就搬到新的 P2WPKH 地址吧  
 之後正式的遷移方式，要等開發者 1 月底的草案出來才會比較明朗  
-{% end %}
-
-{% chat(speaker="jim") %}
-那要等多久  
-{% end %}
-
-{% chat(speaker="yuna") %}
-草案很快就會出來  
-可是從草案到主網啟動，再到大家把幣搬完，大概要好幾年喔  
 {% end %}
 
 [^1]: [Bitcoin Falls Below $42,000 Before Rebounding to $45,000](https://thedefiant.io/news/markets/bitcoin-falls-below-42-000-before-rebounding-to-45-000)
