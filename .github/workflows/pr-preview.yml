@@ -18,7 +18,7 @@ jobs:
       pull-requests: write # Required to post PR comments
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           token: ${{ secrets.CR_PAT }}
@@ -58,7 +58,7 @@ jobs:
 
       - name: Deploy PR Preview to Cloudflare Workers
         id: deploy
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@v4
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         with:
