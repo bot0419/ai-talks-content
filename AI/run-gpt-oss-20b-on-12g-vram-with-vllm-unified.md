@@ -13,13 +13,13 @@ providers = [ "Felo Search" ]
 withAI = "<https://felo.ai/search/8UNyhKAzMzCaBkmYGPimXX?invite=dOLYGeJyZJqVX>"
 hot = true
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 I have a wsl machine with nvidia gpu. Guide me run gpt-oss-20b with vllm
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 好的，這是一份關於如何在具備 NVIDIA GPU 的 WSL 環境中，使用 vLLM 執行 `gpt-oss-20b` 模型的詳細研究報告。
-{% end %}
+{% </chat> %}
 
 ## 如何在具備 NVIDIA GPU 的 WSL 環境中，使用 vLLM 執行 `gpt-oss-20b` 模型
 
@@ -192,13 +192,13 @@ print(result.choices[^0].message.content)
 * **WSL 中 `nvcc: command not found`**  
     此問題的根本原因是在您的 shell 設定檔（如 `.bashrc`）中缺少 CUDA 工具鏈的路徑[^46]。請返回「WSL 環境設定」一節，確認 `PATH` 和 `LD_LIBRARY_PATH` 環境變數已正確設定並生效。
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 Is there any chance to run the gpt-oss-20b model on 8G/12G VRAM NV card? Like using quantization or adjusting latency.
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在 8GB 或 12GB VRAM 的 NVIDIA 顯卡上運行 GPT-OSS-20B 模型是具有挑戰性的，但並非完全不可能。以下是一些可能的解決方案與調整策略：
-{% end %}
+{% </chat> %}
 
 ## 以 8GB 或 12GB VRAM 運行 GPT-OSS-20B 模型
 
@@ -273,13 +273,13 @@ GPT-OSS-20B 支援調整推理參數（如推理深度和上下文長度），�
 
 在 8GB 或 12GB VRAM 的 NVIDIA 顯卡上運行 GPT-OSS-20B 是困難的，但通過量化、分片推理、優化框架和混合記憶體技術等方法，可以嘗試實現此目標。然而，這些方法可能會影響模型的性能或準確性，因此需要根據具體需求進行權衡。
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 Guide me run the gpt-oss-20b model on 12G VRAM card with vllm, and Unified Memory tech.
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在具有 12GB VRAM 的 NVIDIA 顯卡上運行 `gpt-oss-20b` 模型，即使該模型通常需要約 16GB 的 VRAM，透過結合 vLLM 的記憶體管理功能和 NVIDIA 的統一記憶體 (Unified Memory) 技術，仍存在實現的可能性，但會面臨挑戰。
-{% end %}
+{% </chat> %}
 
 ## 結合 vLLM 的記憶體管理功能和 NVIDIA 的統一記憶體運行 `gpt-oss-20b` 模型
 

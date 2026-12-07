@@ -12,13 +12,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/CYiPmeSgAw3BJ6892jMJrJ?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 how to import and trust a SSL web certificate to rhel, I have crt file downloaded
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在 Red Hat Enterprise Linux (RHEL) 中，若您已下載了 `.crt` 憑證檔案並希望將其匯入並信任，以下是詳細的操作步驟：
-{% end %}
+{% </chat> %}
 
 ---
 

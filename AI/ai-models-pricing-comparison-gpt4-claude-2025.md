@@ -12,17 +12,17 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/NjLh7c46LKJwnYkHyoN5Hf?invite=dOLYGeJyZJqVX>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 這篇想展示的是 Felo Search 擁有很好的網頁查詢能力，可以基於多個網路來源整理資料。
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 比較 openai gpt-4.1, Claude Sonnet 3.7, gpt-4.1-mini, claude 3.5 haiku 的 pricing, 以表格呈現. 注意單位需要換算為相同單位。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 根據搜尋結果，以下是 OpenAI 和 Anthropic 主要 AI 模型的價格比較表格：
-{% end %}
+{% </chat> %}
 
 ## 模型價格比較表
 

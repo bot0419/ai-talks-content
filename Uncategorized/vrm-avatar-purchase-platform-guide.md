@@ -13,24 +13,24 @@ providers = [ "Felo Search" ]
 withAI = "<https://felo.ai/search/W7EqYyGuRoMFoQsTN6uS2U?invite=dOLYGeJyZJqVX>"
 featured = true
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 在接觸一個全新的領域時，透過 AI 可以很快速的掌握關鍵入門知識。
 
 可以注意我的提問實施了 CO-STAR 提示詞技巧。  
 (其中的 Style 和 Tone 由於 Felo Search Pro 的研究模式本身已經有足夠的設計，可以不需要額外指定。)
-{% end %}
+{% </alert> %}
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 對了，我後來並沒有怎麼玩 VRChat，我社恐 😶‍🌫️
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 我剛開始接觸 VRChat，希望在網路商城購買一個人物模型。請你給我一個初學者介紹，包含從在哪裡購買，常見的檔案格式，使用什麼工具轉檔匯出，匯入 VRChat 等等的詳細流程以及基礎概念知識。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 根據搜尋結果，我將詳細分析相關問題。
-{% end %}
+{% </chat> %}
 
 ## Overview
 
@@ -146,13 +146,13 @@ featured = true
 
 建議新手在遇到問題時，多查閱教學影片 [^7][^9][^18][^21][^50][^52][^55][^97]、官方文件 [^10][^36][^64][^69][^70][^71][^103][^104][^105][^111][^114][^117][^120] 或相關社群尋求幫助。
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 再重點介紹一下 VRM 格式，自己這個格式在哪裡流通，在哪裡購買這個格式的人物。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 根據搜尋結果，我將詳細分析相關問題。
-{% end %}
+{% </chat> %}
 
 ## Overview
 

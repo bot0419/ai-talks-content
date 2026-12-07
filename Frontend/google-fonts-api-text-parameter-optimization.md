@@ -12,7 +12,7 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/UyX9p4obmzJ3eUZtvre7pw?invite=dOLYGeJyZJqVX>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 這篇提問想分享的其實是如何快速使用 Felo Search 找到出處和參考資料。
 
 在實作網頁極致調校時，字體加載速度是一項必定要改善的項目。有時從上一個專案中抄東西過來改，會忘記原本這個東西怎麼使用，而想要查找參考資料和文件。這時候像是 Felo Search 這樣的服務就非常有用。
@@ -20,8 +20,8 @@ withAI = "<https://felo.ai/search/UyX9p4obmzJ3eUZtvre7pw?invite=dOLYGeJyZJqVX>"
 過往我們可能會在腦中組織關鍵字然後 Google 搜尋，但現在有了 AI 搜尋引擎，我們可以直接 copy paste 並叫他解釋，AI 能幫我們找到相關的資料和參考來源。
 
 連動腦想關鍵字都不需要，更懶了！😝
-{% end %}
-{% chat(speaker="jim") %}
+{% </alert> %}
+{% <chat speaker="jim"> %}
 
 ```html
 <link
@@ -31,11 +31,11 @@ withAI = "<https://felo.ai/search/UyX9p4obmzJ3eUZtvre7pw?invite=dOLYGeJyZJqVX>"
 ```
 
 explain the "text" parameters here and give me the references
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在這段 `<link>` 標籤中，`text` 參數用於指定僅下載和顯示特定字符。這樣可以減少字體文件的大小，從而加快網頁加載速度。以下是這段 `<link>` 標籤的詳細解釋：
-{% end %}
+{% </chat> %}
 
 ```html
 <link
@@ -58,9 +58,9 @@ explain the "text" parameters here and give me the references
 
 這些參數的使用可以顯著提升網頁的性能，特別是在需要使用大量自定義字體的情況下。
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 上面第三項參考資料是 AI 幻覺，它瞎掰的。
-{% end %}
+{% </alert> %}
 
 [^1]: [How to use the text parameter with the google fonts API for just one font type - Stack Overflow](https://stackoverflow.com/questions/59521701/how-to-use-the-text-parameter-with-the-google-fonts-api-for-just-one-font-type)
 [^6]: [Support _text_ parameter for font queries · Issue #36 · nuxt-modules_google-fonts](https://github.com/nuxt-community/google-fonts-module/issues/36)

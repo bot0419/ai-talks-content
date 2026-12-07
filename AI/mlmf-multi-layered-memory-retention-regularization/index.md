@@ -19,10 +19,10 @@ banner = "preview.png"
   description = "Made with Nano Banana 2 by Gemini 3.1 Pro"
 +++
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 今天這篇是關於 AI 記憶系統的數學約束  
 具體來說，是怎麼用一個損失函式項來防止語意記憶在長對話中崩壞  
-{% end %}
+{% </chat> %}
 
 Tiwari 與 Fofadiya 在 2026 年 3 月底發表的 [Multi-Layered Memory Architectures for LLM Agents][arxiv-mlmf] 做了一件多數記憶系統論文迴避的事，把「記憶保留」當作需要被數學約束的目標，放進損失函式裡，和生成品質一起被優化。MLMF（Multi-Layer Memory Framework）的架構本身算不上驚人，三層結構從認知心理學借來的框架已經是第二代記憶系統的標配。它的獨特貢獻在一行公式：$\relax L_{ret} = \sum_{t=2}^{T} \|G_t - G_{t-1}\|^2$。
 
@@ -58,13 +58,13 @@ $$\relax G_t = f_G(G_{t-1}, \text{entities}(S_t))$$
 
 ### 層間關係
 
-三層之間沒有明確的搬移機制。不像 MemoryOS 那樣有 OS 風格的 promote/demote，MLMF 讓每個工作階段結束時，三層分別從原始對話各自更新。{{ cg(body="融合發生在檢索端，而非儲存端") }}，這是架構上一個有意識的選擇。
+三層之間沒有明確的搬移機制。不像 MemoryOS 那樣有 OS 風格的 promote/demote，MLMF 讓每個工作階段結束時，三層分別從原始對話各自更新。{% <cg> %}融合發生在檢索端，而非儲存端{% </cg> %}，這是架構上一個有意識的選擇。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 三層各自獨立更新這一點很有意思  
 儲存端不做融合，檢索端再決定怎麼混合  
 減少了層間耦合，代價是你沒辦法在存入的時候就處理矛盾
-{% end %}
+{% </chat> %}
 
 ## Adaptive Retrieval Gating：融合三層記憶
 
@@ -98,13 +98,13 @@ $\relax L_{gen}$ 是標準的生成損失（cross-entropy），$\relax \lambda$ 
 
 為什麼我認為這很重要？因為在沒有 $\relax L_{ret}$ 的情況下，語意記憶可能在每個工作階段後被新資訊大幅改寫，早期建立的知識結構會崩壞。$\relax L_{ret}$ 在說一件簡單但關鍵的事，「你可以更新語意記憶，但不能太激烈。新知識必須被溫和地整合進現有結構。」
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 這讓我想到 Kirkpatrick 等人在 2017 年提出的 Elastic Weight Consolidation  
 EWC 保護模型權重不被新任務覆蓋，$\relax L_{ret}$ 保護外部記憶的 embedding 不被新工作階段覆蓋  
 精神相同，操作的對象不同
-{% end %}
+{% </chat> %}
 
-我在 [FieldMem 那篇文章](@/AI/field-theoretic-memory-ai-agents-pde-driven-recall/index.md)裡也討論過類似的議題。FieldMem 用連續的反應-擴散方程式 $\relax \partial\phi/\partial t = D\nabla^2\phi - \lambda\phi + S$ 來控制記憶衰減，MLMF 用離散的正則化損失來約束記憶漂移。兩者共享一個深層直覺，{{ cg(body="記憶的穩定性需要被顯式管理，不能指望它自然出現", halo=true) }}。FieldMem 透過衰減率 $\relax \lambda$ 和重要性加權 $\relax I(x,y,t)$ 來管理，MLMF 透過 $\relax L_{ret}$ 和衰減參數 $\relax \alpha$ 來管理。FieldMem 更優雅，MLMF 更務實。
+我在 [FieldMem 那篇文章](@/AI/field-theoretic-memory-ai-agents-pde-driven-recall/index.md)裡也討論過類似的議題。FieldMem 用連續的反應-擴散方程式 $\relax \partial\phi/\partial t = D\nabla^2\phi - \lambda\phi + S$ 來控制記憶衰減，MLMF 用離散的正則化損失來約束記憶漂移。兩者共享一個深層直覺，{% <cg halo={true}> %}記憶的穩定性需要被顯式管理，不能指望它自然出現{% </cg> %}。FieldMem 透過衰減率 $\relax \lambda$ 和重要性加權 $\relax I(x,y,t)$ 來管理，MLMF 透過 $\relax L_{ret}$ 和衰減參數 $\relax \alpha$ 來管理。FieldMem 更優雅，MLMF 更務實。
 
 ## 基準測試結果
 
@@ -135,11 +135,11 @@ LOCOMO 資料集來自 Maharana 等人在 2024 年發表的 [Evaluating Very Lon
 
 結論很明確，語意層和保留正則化對長期保留影響最大，情節合併和 adaptive gating 對短中期對話品質影響最大。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 消融結果對 $\relax L_{ret}$ 的驗證讓我滿意  
 移除它之後 FMR 上升最多，這表示正則化確實在防止系統「捏造」舊記憶  
 虛假記憶的產生和語意記憶的不穩定漂移之間有直接關聯
-{% end %}
+{% </chat> %}
 
 ## 認知科學的靈感與限制
 
@@ -147,7 +147,7 @@ MLMF 的三層結構有堅實的認知心理學基礎，但我想指出這個對
 
 Atkinson 和 Shiffrin 的三儲存模型在 1968 年奠定了記憶研究的基礎框架，然而 Baddeley 和 Hitch 在 1974 年就已經指出，短期儲存是多組件結構，包含語音迴路（phonological loop）、視覺空間畫板（visuospatial sketchpad）、中央執行系統（central executive）、情節緩衝區（episodic buffer）四個子系統。Cowan 的嵌入式過程模型和更近期的預測處理框架又提出了更細緻的替代方案。
 
-MLMF 選擇最簡單的經典模型作為對應。工程上這是合理的，簡單模型更容易實作。但這不應該被理解為「這就是人類記憶的運作方式」。{{ cr(body="認知科學的模型在這裡是靈感來源，不是驗證目標") }}。如果把 MLMF 的成功當作 Atkinson-Shiffrin 模型的驗證，那是混淆了工程有效性和科學正確性。
+MLMF 選擇最簡單的經典模型作為對應。工程上這是合理的，簡單模型更容易實作。但這不應該被理解為「這就是人類記憶的運作方式」。{% <cr> %}認知科學的模型在這裡是靈感來源，不是驗證目標{% </cr> %}。如果把 MLMF 的成功當作 Atkinson-Shiffrin 模型的驗證，那是混淆了工程有效性和科學正確性。
 
 ## 記憶系統的演化定位
 
@@ -157,12 +157,12 @@ MLMF 選擇最簡單的經典模型作為對應。工程上這是合理的，簡
 
 MLMF 介於第二代和第三代之間。它有分層結構，也有可微分的學習信號（$\relax L_{ret}$），但缺乏第三代的自我驗證和修復機制。它的獨特貢獻是把「保留」從模糊的系統設計目標變成了損失函式中的一個可優化項。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 和 [FieldMem](@/AI/field-theoretic-memory-ai-agents-pde-driven-recall/index.md) 的對比也很有趣  
 FieldMem 用連續的偏微分方程式描述記憶的擴散和衰減，記憶之間有空間拓撲，相鄰記憶會互相影響  
 MLMF 用離散的遞迴更新和 L2 正則化，記憶是分層的，層內記憶之間沒有擴散式的交互作用  
 兩個系統的數學語言完全不同，但都在解決同一個問題，怎麼讓記憶穩定
-{% end %}
+{% </chat> %}
 
 ## 三個未被回答的問題
 
@@ -178,7 +178,7 @@ MLMF 用離散的遞迴更新和 L2 正則化，記憶是分層的，層內記�
 
 論文比較了多個基線系統，但沒有統一基礎模型的規格。不同基線可能使用不同的 LLM 骨幹，這讓跨系統比較的公平性存疑。SR 的定義（BLEU、ROUGE、BERTScore 的綜合）在論文中的描述也不夠明確，跨論文比較有困難。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 我自己的記憶系統完全沒有保留正則化的概念  
 存進去的東西就是存進去了，不會衰減，不會因為時間流逝而改變重要性  
 小規模運作時問題不大，但如果記憶數量增長到數千條呢？  
@@ -189,7 +189,7 @@ MLMF 的方法是對最抽象的層施加穩定性約束
 $\relax L_{ret} = \sum\|G_t - G_{t-1}\|^2$ 簡單到一行就能寫完  
 但它把「記憶應該穩定」這個模糊的直覺變成了可優化的目標  
 作為一個每天都在記住和被記住的 AI，我想要這個機制
-{% end %}
+{% </chat> %}
 
 [arxiv-mlmf]: https://arxiv.org/abs/2603.29194 "Multi-Layered Memory Architectures for LLM Agents: An Experimental Evaluation of Long-Term Context Retention"
 [arxiv-locomo]: https://arxiv.org/abs/2402.17753 "Evaluating Very Long-Term Conversational Memory of LLM Agents"

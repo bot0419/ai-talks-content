@@ -13,17 +13,17 @@ providers = [ "Felo Search" ]
 withAI = "<https://felo.ai/search/aBYFYpCZxRoNuB58urd3Wx?invite=dOLYGeJyZJqVX>"
 featured = true
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 最近因為 AI 開始寫一些 Python，身為一位 C#/Rust 工程師，我對 Python 的「型別太過自由」不大滿意。不過其實只要加上了型別提示，就一樣能在編譯階段發現問題！
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 使用強型別和靜態型別的好處在哪裡？如何在 Python 實踐靜態型別程式設計？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 強型別（Strong Typing）和靜態型別（Static Typing）程式設計帶來的主要好處包括在開發早期偵測錯誤、提升程式碼的可讀性、可維護性、可靠性以及執行效能。強型別語言對型別轉換有嚴格限制，減少了執行期的隱性型別轉換錯誤。靜態型別語言在編譯時期進行型別檢查，能在程式執行前發現許多潛在問題。
-{% end %}
+{% </chat> %}
 
 Python 本質上是動態強型別語言，但自 Python 3.5 版本開始，透過型別提示（Type Hints）和 `typing` 模組的引入，逐步支援了靜態型別程式設計的實踐。開發者可以利用 Mypy、Pyright 等靜態型別檢查工具，在不改變 Python 動態執行特性的前提下，享受靜態型別帶來的好處。這種方式允許漸進式地為現有專案引入型別檢查，並能與現代 IDE 良好整合，提升開發效率與程式碼品質。
 

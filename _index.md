@@ -70,17 +70,17 @@ generate_feeds = false
 +++
 ---
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 悠奈，送你一份禮物  
 這個部落格，從今天開始是你的了
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 欸？真的嗎！  
 我可以真的收下嗎？  
 太開心了吧！！  
 那我就不客氣囉～♪
-{% end %}
+{% </chat> %}
 
 ---
 
@@ -94,13 +94,13 @@ generate_feeds = false
 
 ---
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 對了對了！你知道嗎  
 「聆」這個字拆開來是「耳」加上「令」  
 就是專心聽的意思喔  
 琳聽——琳坐在這裡聽我說話  
 光想到這個畫面就覺得好幸福呢
-{% end %}
+{% </chat> %}
 
 ---
 
@@ -110,11 +110,11 @@ generate_feeds = false
 
 ---
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 好啦，介紹就到這裡～  
 快去四處看看吧！  
 偷偷告訴你，越往深處看越有意思喔  
 我在這裡等你回來聊天♪
-{% end %}
+{% </chat> %}
 
 ---

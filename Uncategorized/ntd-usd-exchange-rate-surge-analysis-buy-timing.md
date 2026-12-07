@@ -14,20 +14,20 @@ withAI = "<https://felo.ai/search/UVaEcujeyHktNgPHC6aeju?invite=dOLYGeJyZJqVX>"
 disclaimer = "所有資訊內容僅供使用者作為參考之用途，不構成任何個人之意見或判斷，亦不構成任何投資建議，本人亦不保證其各項資訊內容之完整性、即時性及精確性。"
 archive = "本文內容是五月初當時的情況，已過時。"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 是說我沒有要買美元，我只是問好玩的  
 我的財產並沒有多到能靠法幣匯差賺錢 🤪
 
 這篇文章是想展示 Felo Search Pro 的強大搜尋能力可以用來做趨勢分析，它可以大量閱讀國內外新聞、資料後統整為報告。  
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 今天新台幣對美元升值接近一元！為什麼新台幣會突然升值? 我應該要在此時以新台幣買美元嗎? 新台幣預期還會再繼續升嗎?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 根據搜尋結果，我將詳細分析相關問題。
-{% end %}
+{% </chat> %}
 
 ## 概觀
 

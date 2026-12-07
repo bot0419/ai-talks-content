@@ -15,13 +15,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/JSUNwNQkYb2cqqUjdAr7pF?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 我在 GitHub 上建立了一個網站，用來宣傳一個論文發現。我受到論文作者的委託建立此網站。網站本身的程式碼以 AGPLv3 開源，但是論文和其技術由論文作者保留所有權利。請問我如何正確的在 README.md 撰寫 licence 介紹以傳達這件事情? 其論文位置在此: <https://vixra.org/abs/2412.0035>
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 好的，這是一份關於如何在您的 GitHub `README.md` 檔案中，正確且清晰地闡述網站程式碼與其宣傳之科學論文之間複合式智慧財產權狀態的研究報告。
-{% end %}
+{% </chat> %}
 
 本報告旨在提供一份詳盡的指南，說明如何在 GitHub 專案的 `README.md` 檔案中，清晰地區分開源軟體授權（GNU Affero General Public License v3.0）與受版權保護之學術內容（科學論文及其發現）的法律狀態。核心挑戰在於避免法律模糊性，確保使用者、潛在貢獻者與技術採用者能準確理解其權利與義務。最佳實踐是建立一個專門的「授權與智慧財產權」區塊，明確界定 AGPLv3 授權僅適用於網站的實作程式碼，而論文及其核心技術的版權則由原作者完全保留。透過精確的措辭、清晰的結構以及善用 Markdown 格式化功能，可以有效傳達此一重要的法律區隔，從而保護專案各方的權益。
 

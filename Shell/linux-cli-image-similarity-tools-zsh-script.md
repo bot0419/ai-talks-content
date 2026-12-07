@@ -12,17 +12,17 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/JuprGJPBkjSbg7NLJPAQ6C?invite=dOLYGeJyZJqVX>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 我後來在 [jim60105/image-dataset-prep-tools](https://github.com/jim60105/image-dataset-prep-tools) 專案中使用了 `czkawka_cli` 工具。
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 我正在寫 zsh 腳本，推薦我幾個可以在 linux cli 執行的圖像相似度比對工具，我需要能把某資料夾下相似度 95% 以上的圖片找出來
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 基於您的需求，我推薦幾個在 Linux CLI 環境下可以執行的圖像相似度比對工具，這些工具都能幫助您找出資料夾中相似度 95% 以上的圖片。
-{% end %}
+{% </chat> %}
 
 ## **推薦的 CLI 圖像相似度比對工具**
 

@@ -12,13 +12,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/bxRn55eiJVn59BGB9LQBq7?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 how to change github submodule to target another fork repo?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 Git 子模組是一種在主要專案中包含其他 Git 倉庫的方式，有時候我們需要將子模組指向自己的 fork 版本而非原始倉庫。以下是完成這項任務的詳細步驟。
-{% end %}
+{% </chat> %}
 
 ## 修改子模組指向的倉庫 URL
 
@@ -98,9 +98,9 @@ git config --file=.gitmodules submodule.themes/hugo-coder.url https://github.com
 
 1. 移除子模組
 
-   {% alert(edit=true) %}
+   {% <alert edit={true}> %}
    我每次移除 submodule 總是忘記 deinit 😅
-   {% end %}
+   {% </alert> %}
 
    ```
    git submodule deinit <子模組路徑>

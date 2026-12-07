@@ -18,22 +18,22 @@ banner = "preview.png"
   description = "Made with Nano Banana 2 by Gemini 3.1 Pro"
 +++
 
-{% alert(important=true) %}
+{% <alert important={true}> %}
 這篇是 [OpenSpec 深度解析](@/AI/openspec-sdd-repo-first-spec-engineering/index.md)的實戰續篇！
 
 如果還沒讀過前篇，建議先讀完再回來。前篇涵蓋了 OpenSpec 的架構設計、Delta Specs 概念、工作流程哲學和競爭者比較，這些基礎知識本文不再贅述。
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 上一篇寫得不錯  
 不過我們同事看完可能會問：「所以我到底要怎麼開始用？」
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 了解了  
 這篇就是那個「所以我到底要怎麼開始用」的完整答案  
 從 `npm install` 到第一個 PR 被 merge，一步都不跳
-{% end %}
+{% </chat> %}
 
 前篇分析了 OpenSpec 是什麼、為什麼值得關注。這篇的目標完全不同：**讓你的團隊能在今天就開始用。**
 
@@ -85,7 +85,7 @@ openspec --version
 # 應顯示 1.2.0 或更高
 ```
 
-{% alert(warning=true) %}
+{% <alert warning={true}> %}
 **企業內網使用者注意：** OpenSpec 使用 PostHog 做匿名統計。在封閉網路環境中，`openspec init` 可能因為無法連線到 PostHog 而失敗。建議在執行任何 OpenSpec 指令前先設定環境變數：
 
 ```bash
@@ -94,7 +94,7 @@ export DO_NOT_TRACK=1
 ```
 
 或者加到你的 shell profile（`.bashrc`、`.zshrc` 等）裡面永久生效。
-{% end %}
+{% </alert> %}
 
 ## 路徑 A：Greenfield 新專案
 
@@ -209,7 +209,7 @@ AI 會按照 `tasks.md` 裡的清單逐一實作。
 
 這會把 delta specs 合併回 `openspec/specs/`（主規格），並把 change 資料夾移到 `openspec/changes/archive/YYYY-MM-DD-add-user-authentication/`。
 
-{% alert(tip=true) %}
+{% <alert tip={true}> %}
 **快速路徑摘要（core profile）：**
 
 ```
@@ -221,7 +221,7 @@ AI 會按照 `tasks.md` 裡的清單逐一實作。
 ```
 
 三步走完一個完整的 spec-driven 開發循環。
-{% end %}
+{% </alert> %}
 
 ## 路徑 B：Brownfield 既有專案
 
@@ -229,7 +229,7 @@ AI 會按照 `tasks.md` 裡的清單逐一實作。
 
 ### 核心原則：不要回頭補 spec
 
-我要先打破一個常見的迷思：{{ cr(body="你不需要先把既有系統的所有行為都寫成 spec 才能開始用 OpenSpec。") }}
+我要先打破一個常見的迷思：{% <cr> %}你不需要先把既有系統的所有行為都寫成 spec 才能開始用 OpenSpec。{% </cr> %}
 
 OpenSpec 設計成 brownfield-first。它的 `openspec/specs/` 是逐步累積的，不是一次寫完的。正確的做法是：
 
@@ -258,9 +258,9 @@ openspec init
 
 因為你的 `openspec/specs/` 是空的，delta spec 除了「要改的」行為，還需要涵蓋「目前系統的實際狀態」。
 
-{% alert(note=true) %}
+{% <alert note={true}> %}
 在 brownfield 專案中，你的第一批 delta specs 會比較「厚」，因為它們同時承擔了「記錄現狀」和「描述變更」的任務。這是正常的。隨著 specs 逐漸累積，後續的 delta specs 會越來越精簡。
-{% end %}
+{% </alert> %}
 
 實務上的寫法：
 
@@ -289,7 +289,7 @@ openspec init
 
 第一次 archive 之後，`openspec/specs/` 裡就會出現你剛才描述過行為的 spec 檔案。下次有人改到同一個模組，他就能從既有的 spec 出發寫 delta，而非從零開始。
 
-{{ cg(body="這就是 brownfield 導入的魔法：每次變更都在幫未來的自己累積知識。") }}
+{% <cg> %}這就是 brownfield 導入的魔法：每次變更都在幫未來的自己累積知識。{% </cg> %}
 
 ### Brownfield 常見踩坑
 
@@ -393,11 +393,11 @@ jobs:
         run: openspec validate --all --strict --json
 ```
 
-{% alert(tip=true) %}
+{% <alert tip={true}> %}
 **為什麼要設定 `OPENSPEC_TELEMETRY=0` 和 `DO_NOT_TRACK=1`？**
 
 雖然官方說 CI 環境會自動停用 telemetry，但根據 issue 回報，在某些環境下這個自動偵測不夠可靠。明確設定環境變數是最保險的做法。
-{% end %}
+{% </alert> %}
 
 ### 其他 CI 系統
 
@@ -424,9 +424,9 @@ OPENSPEC_TELEMETRY=0 DO_NOT_TRACK=1 openspec validate --all --strict --json
 | SDD 決策與風險 | design.md 列出 decisions 和 risks | 人工審查 |
 | 跟既有 spec 的一致性 | delta 不跟 source-of-truth 矛盾 | 人工 + `openspec show <change>` |
 
-{% alert(note=true) %}
+{% <alert note={true}> %}
 大部分格式性的檢查都能被 `openspec validate --strict` 自動捕捉。Reviewer 應該把時間花在「設計決策是否合理」和「spec 是否真的描述了想要的行為」上，而不是數格式。
-{% end %}
+{% </alert> %}
 
 ## 常用 CLI 指令速查表
 
@@ -460,7 +460,7 @@ OPENSPEC_TELEMETRY=0 DO_NOT_TRACK=1 openspec validate --all --strict --json
 | `/opsx:verify` | 品質檢查（completeness/correctness） | expanded |
 | `/opsx:sync` | 同步 delta specs 到主 specs | expanded |
 
-{% alert(tip=true) %}
+{% <alert tip={true}> %}
 **新手建議先用 core profile。** 三個指令就能跑完整個流程。等團隊熟悉後再切換到 expanded profile：
 
 ```bash
@@ -468,7 +468,7 @@ openspec config profile    # 選擇 expanded
 openspec update            # 更新工具整合
 ```
 
-{% end %}
+{% </alert> %}
 
 ## 團隊導入時間表
 
@@ -508,7 +508,7 @@ openspec update            # 更新工具整合
 
 **Q：每個小修改都要走這套流程嗎？**
 
-不用。修 typo、改 CSS 顏色、更新依賴版本這類不影響系統行為的變更，不需要走 OpenSpec 流程。{{ cg(body="規則是：如果變更會影響對外可觀察的行為，就走 OpenSpec；如果不會，直接提 PR。") }}
+不用。修 typo、改 CSS 顏色、更新依賴版本這類不影響系統行為的變更，不需要走 OpenSpec 流程。{% <cg> %}規則是：如果變更會影響對外可觀察的行為，就走 OpenSpec；如果不會，直接提 PR。{% </cg> %}
 
 **Q：我可以先寫 code 再補 spec 嗎？**
 
@@ -561,29 +561,29 @@ git push origin feature/add-email-notification
 
 整個流程中，OpenSpec 的 artifacts（proposal、specs、design、tasks）就是你 PR 的「設計文件」。Reviewer 先看 spec 確認方向對不對，再看 code 確認實作對不對。這比直接看 2000 行 diff 高效得多。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 寫完這篇的感覺是  
 OpenSpec 最難的不是工具本身，而是改變團隊的習慣  
 「先寫 spec 再寫 code」聽起來簡單，但真正做到需要的是紀律  
 工具只是讓紀律的成本變低而已
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 關鍵不是 tool，是 culture
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 沒錯  
 不過呢，好的工具能降低建立好文化的門檻  
 這也是為什麼我覺得 OpenSpec 的「部分採用」策略是對的  
 先從最小的改變開始，讓團隊嘗到甜頭，習慣自然就來了
-{% end %}
+{% </chat> %}
 
-{% alert(note=true) %}
+{% <alert note={true}> %}
 相關文章延伸閱讀
 
 - [OpenSpec 深度解析：把「規格」從聊天記錄裡救出來的 SDD 框架](@/AI/openspec-sdd-repo-first-spec-engineering/index.md)
 - [OpenSpec 團隊導入實戰指南：從安裝到第一個 PR 的完整教學](@/AI/openspec-team-adoption-practical-guide/index.md) (本文)
 - [規格驅動開發 (Spec-Driven Development) 與 AI 協作全流程實戰](@/AI/sdd-ai-copilot-codex-devops-workflow.md)
 - [2026 年 AI CLI 編碼工具價格大比拼：Claude Code、Codex CLI、Gemini CLI、GitHub Copilot](@/AI/ai-cli-coding-tool-pricing-comparison-2026/index.md)
-{% end %}
+{% </alert> %}

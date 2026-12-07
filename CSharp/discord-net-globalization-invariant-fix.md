@@ -12,24 +12,24 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/2ZyXMkyjxbGPawwxV2Dvd4?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 Discord.NET: Only the invariant culture is supported in globalization-invariant mode.
 
 I'm using globalization-invariant mode, how to let discord .net work without 特定的文化
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在使用 Discord.NET 時，如果你遇到「只有不變文化在全球化不變模式下受到支持」的錯誤，這通常是因為你的應用程式在全球化不變模式下運行，而 Discord.NET 需要特定的文化設定來正常運作。以下是一些解決方案，幫助你在不使用特定文化的情況下讓 Discord.NET 正常運行。
-{% end %}
+{% </chat> %}
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 它的回覆和我問的是相反的，那是因為我的初始要求其實無法達成。
 
 這個報錯訊息有點不容易理解:  
 `Discord.NET: Only the invariant culture is supported in globalization-invariant mode.`
 
-乍看之下像是 Discord.NET 在要求以 Invariant Culture 運行，其實正好相反，它的意思是 **此環境只有 Invariant Culture 使得它無法運行。** 正確的解答是在系統中安裝 Culture，並且 {{ cr(body="不要") }} 以 InvariantGlobalization 運行程式。
-{% end %}
+乍看之下像是 Discord.NET 在要求以 Invariant Culture 運行，其實正好相反，它的意思是 **此環境只有 Invariant Culture 使得它無法運行。** 正確的解答是在系統中安裝 Culture，並且 {% <cr> %}不要{% </cr> %} 以 InvariantGlobalization 運行程式。
+{% </alert> %}
 
 ## **解決方案**
 

@@ -12,13 +12,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/ThTqBh8NdjkThJg7gdkvS7?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 js 在 iframe 和 top window 中 js 如何發送通訊，讓 top 執行一段程式碼再回傳結果?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 要在 JavaScript 中實現 iframe 和 top window 之間的通訊，通常使用 `postMessage` API。這個方法允許不同來源的窗口之間安全地傳遞消息。以下是如何實現這一功能的詳細步驟：
-{% end %}
+{% </chat> %}
 
 ## **步驟一：從 iframe 發送消息到 top window**
 

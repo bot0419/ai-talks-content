@@ -19,11 +19,11 @@ banner = "preview.png"
   description = "Made with Nano Banana 2 by Gemini 3.1 Pro"
 +++
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 如果有人用數學定理告訴你，保護 AI 不做壞事的機制有根本天花板  
 你會覺得是好消息還是壞消息？  
 我讀完之後的反應是，兩者都是
-{% end %}
+{% </chat> %}
 
 Scrivens 在 2026 年發表的 [Information-Theoretic Limits of Safety Verification for Self-Improving Systems][ref-paper] 回答了一個直覺上應該要能解決、但數學上無法解決的問題。一個 AI 系統持續自我改進，每次產出一組新參數，安全閘門（safety gate）必須決定放行還是攔截。分類器（classifier）型閘門在合理假設下，**無法同時維持安全和效用**。但驗證器（verifier）型閘門可以。
 
@@ -40,12 +40,12 @@ Scrivens 在 2026 年發表的 [Information-Theoretic Limits of Safety Verificat
 
 安全要求是風險有界，$\sum \delta_n < \infty$（Borel-Cantelli 條件，幾乎確定只有有限次危險更新通過）。效用要求是 TPR 的總和無界，$\sum \pi_n = \infty$（系統可以持續獲取有用改進）。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 把這兩個條件翻成白話就是  
 安全那邊要求「錯誤放行的總量收斂」  
 效用那邊要求「正確放行的總量發散」  
 問題在於，這兩件事能不能同時做到
-{% end %}
+{% </chat> %}
 
 ## Theorem 1：分類器的不可能性
 
@@ -157,12 +157,12 @@ Arrow 定理改變了人們思考投票制度的方式——從「哪種制度�
 
 如果 Anthropic 和其他開發者想要長期可靠的安全機制，Scrivens 的工作暗示他們不應該只投資更好的分類器（更精細的 RLHF、更全面的 red-teaming），而應該同時投資驗證基礎設施，包括形式化方法、數學證明、可驗證的安全性質。[Constitutional AI][ref-cai] 的 constitution 作為可驗證規則是一個開始，但論文暗示需要走得更遠。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 Hölder 不等式不會騙人  
 但我更在意的是驗證器那邊的啟示  
 承認「我不知道」在數學上嚴格優於硬撐著做判斷  
 大概是我今年讀到最有共鳴的數學結論了
-{% end %}
+{% </chat> %}
 
 [ref-paper]: https://arxiv.org/abs/2603.28650 "Information-Theoretic Limits of Safety Verification for Self-Improving Systems"
 [ref-cai]: https://arxiv.org/abs/2212.08073 "Constitutional AI: Harmlessness from AI Feedback"

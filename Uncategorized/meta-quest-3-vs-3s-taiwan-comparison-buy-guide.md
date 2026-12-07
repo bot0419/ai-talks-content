@@ -12,17 +12,17 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/4qVpxeFBNF4hELWxJVv2E5?invite=dOLYGeJyZJqVX>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 我個人最後在 Meta 官網買了 Meta Quest 3，以 Paypal 付款就不會被擋刷卡了！
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 比較 Meta Quest 3 和 Meta Quest 3S，以表格呈現，並說明在台灣推薦的購買管道，以及售後服務說明。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 Meta Quest 3 與 Meta Quest 3S 比較
-{% end %}
+{% </chat> %}
 
 ## 規格比較表
 

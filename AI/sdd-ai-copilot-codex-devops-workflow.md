@@ -14,20 +14,20 @@ withAI = "<https://felo.ai/search/a7Q4bgctHZHGEGm5APQ8vj?invite=dOLYGeJyZJqVX>"
 featured = true
 hot = true
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 這份做來送給我的同事參考，希望他們都能把這套用起來！😀
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 請你產出一份指南，教導傳統的資深軟體工程師如何進行 Spec-Driven Development 規格驅動開發。請深入解釋 SDD，並且在傳統程式開發、Vibe Coding、SDD 三種開發方式之間進行比較 the pros and cons
 
 Warn: 我想要的不是 github/spec-kit 的工具使用教學、不是 GitHub Copilot Coding Agent、也不是特定工具的使用方式，而是高階視角的概念、心法、工作流程。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 
-本指南旨在協助傳統資深軟體工程師理解並轉向**規格驅動開發（Spec-Driven Development, SDD）。** 在 AI 輔助程式設計時代，開發範式正從傳統的手工編碼，以及新興但混亂的「Vibe Coding」，演進到一個更具結構化、可維護性的新階段。SDD 並非要拋棄數十年來積累的軟體工程原則，而是將這些嚴謹的實踐（如需求分析、系統設計）與 AI 的強大生產力相結合，形成一種{{ color(body="「意圖即為真理來源 (Intent is the Source of Truth)」", color="blue", halo=true) }}的全新工作哲學。
-{% end %}
+本指南旨在協助傳統資深軟體工程師理解並轉向**規格驅動開發（Spec-Driven Development, SDD）。** 在 AI 輔助程式設計時代，開發範式正從傳統的手工編碼，以及新興但混亂的「Vibe Coding」，演進到一個更具結構化、可維護性的新階段。SDD 並非要拋棄數十年來積累的軟體工程原則，而是將這些嚴謹的實踐（如需求分析、系統設計）與 AI 的強大生產力相結合，形成一種{% <color color="blue" halo={true}> %}「意圖即為真理來源 (Intent is the Source of Truth)」{% </color> %}的全新工作哲學。
+{% </chat> %}
 
 **其核心是將開發流程的重心從「撰寫程式碼」轉移到「定義規格」。** 透過一個結構化的流程，將模糊的業務需求層層轉化為清晰的規格文件、技術藍圖與可執行的任務清單，再由 AI 代理執行具體的編碼工作。對資深工程師而言，這意味著角色的轉變：從主要的程式碼生產者，轉變為系統意圖的架構師、品質的把關者與複雜問題的解決者。本報告將深入剖析 SDD 的核心理念與工作流程，並透過與傳統開發及 Vibe Coding 的對比，闡明其在現代軟體工程中的獨特價值與實踐心法。
 
@@ -40,25 +40,25 @@ Warn: 我想要的不是 github/spec-kit 的工具使用教學、不是 GitHub C
 傳統開發，無論是瀑布式（Waterfall）或敏捷式（Agile），都建立在嚴謹的流程之上[^3][^53]。工程師遵循明確的步驟，從需求分析、設計、編碼到測試，一步步建構軟體[^105]。
 
 * **優點**：
-  * **{{ cg(body="高度可控")}}**：流程嚴謹，產出品質與架構有較高保障[^21][^33][^77]。
-  * **{{ cg(body="適合複雜系統")}}**：對於需要高度客製化、高安全性或需長期維護的核心系統，傳統開發提供了必要的穩定性與延展性[^9][^65][^71]。
+  * **{% <cg> %}高度可控{% </cg> %}**：流程嚴謹，產出品質與架構有較高保障[^21][^33][^77]。
+  * **{% <cg> %}適合複雜系統{% </cg> %}**：對於需要高度客製化、高安全性或需長期維護的核心系統，傳統開發提供了必要的穩定性與延展性[^9][^65][^71]。
 * **缺點**：
-  * **{{ cr(body="開發週期長")}}**：從需求變更到功能上線，可能需要數月甚至數年，難以應對快速變化的市場需求[^3][^53]。
-  * **{{ cr(body="文件與程式碼脫節")}}**：規格文件一旦撰寫完成，往往因後續的程式碼頻繁迭代而迅速過時，成為無人敢信的「殭屍文件」，增加了維護與知識傳承的難度[^7][^57][^125]。
+  * **{% <cr> %}開發週期長{% </cr> %}**：從需求變更到功能上線，可能需要數月甚至數年，難以應對快速變化的市場需求[^3][^53]。
+  * **{% <cr> %}文件與程式碼脫節{% </cr> %}**：規格文件一旦撰寫完成，往往因後續的程式碼頻繁迭代而迅速過時，成為無人敢信的「殭屍文件」，增加了維護與知識傳承的難度[^7][^57][^125]。
 
 #### Vibe Coding：跟著感覺走的 AI 程式設計
 
 隨著大型語言模型（LLM）的興起，一種全新的開發模式應運而生。由 OpenAI 共同創辦人 Andrej Karpathy 於 2025 年 2 月提出的「Vibe Coding」，指的是開發者主要透過自然語言提示（Prompt），引導 AI 快速生成程式碼，專注於「感覺」與「意圖」，而非程式碼的語法細節[^2][^4][^10][^104]。
 
 * **優點**：
-  * **{{ cg(body="極致的速度")}}**：能夠在數小時內完成一個基本版本的產品原型（MVP），極大地縮短了從想法到驗證的週期[^56][^86][^104]。根據 GitHub Copilot 的數據，開發者平均可提升 55% 的編碼速度[^16]。
-  * **{{ cg(body="降低技術門檻")}}**：非工程背景的產品經理、設計師甚至創業者，也能透過自然語言將創意轉化為實際產品[^6][^30][^40]。
+  * **{% <cg> %}極致的速度{% </cg> %}**：能夠在數小時內完成一個基本版本的產品原型（MVP），極大地縮短了從想法到驗證的週期[^56][^86][^104]。根據 GitHub Copilot 的數據，開發者平均可提升 55% 的編碼速度[^16]。
+  * **{% <cg> %}降低技術門檻{% </cg> %}**：非工程背景的產品經理、設計師甚至創業者，也能透過自然語言將創意轉化為實際產品[^6][^30][^40]。
 * **缺點**：
-  * **{{ cr(body="品質與技術債")}}**：AI 生成的程式碼品質參差不齊，往往缺乏良好架構，容易引入安全漏洞與效能問題[^14][^18][^36]。一份報告指出，70% 使用 AI 產生程式碼的公司在部署後六個月內報告了嚴重的技術債問題[^2]。
-  * **{{ cr(body="除錯與維護困難")}}**：由於程式碼並非由開發者親手撰寫，一旦出現問題，除錯過程將變得極其困難，長期維護成本高昂[^14][^104]。
-  * **{{ cr(body="信任度低")}}**：僅有 43% 的開發人員對 AI 輸出的結果信任度較高，這顯示了業界對其可靠性的普遍疑慮[^2]。
+  * **{% <cr> %}品質與技術債{% </cr> %}**：AI 生成的程式碼品質參差不齊，往往缺乏良好架構，容易引入安全漏洞與效能問題[^14][^18][^36]。一份報告指出，70% 使用 AI 產生程式碼的公司在部署後六個月內報告了嚴重的技術債問題[^2]。
+  * **{% <cr> %}除錯與維護困難{% </cr> %}**：由於程式碼並非由開發者親手撰寫，一旦出現問題，除錯過程將變得極其困難，長期維護成本高昂[^14][^104]。
+  * **{% <cr> %}信任度低{% </cr> %}**：僅有 43% 的開發人員對 AI 輸出的結果信任度較高，這顯示了業界對其可靠性的普遍疑慮[^2]。
 
-{{ color(body="Vibe Coding 的出現揭示了一個核心矛盾：我們獲得了前所未有的開發速度，卻犧牲了軟體工程最重視的品質、可維護性和安全性。這正是 Spec-Driven Development 試圖解決的根本問題。", color="blue", halo=true) }}
+{% <color color="blue" halo={true}> %}Vibe Coding 的出現揭示了一個核心矛盾：我們獲得了前所未有的開發速度，卻犧牲了軟體工程最重視的品質、可維護性和安全性。這正是 Spec-Driven Development 試圖解決的根本問題。{% </color> %}
 
 ### 深入解析：規格驅動開發 (Spec-Driven Development, SDD)
 
@@ -123,7 +123,7 @@ SDD 並非一個全新的發明，而是將傳統軟體工程中「設計先行�
 
 #### 資深工程師在 SDD 中的新角色
 
-{{ color(body="SDD 不會取代資深工程師，反而會放大你的價值。", color="blue", halo=true)}}你的工作將從繁瑣的編碼中解放出來，更專注於以下高價值活動：
+{% <color color="blue" halo={true}> %}SDD 不會取代資深工程師，反而會放大你的價值。{% </color> %}你的工作將從繁瑣的編碼中解放出來，更專注於以下高價值活動：
 
 * **意圖的架構師**：你的核心職責是撰寫高品質的規格，清晰地表達業務意圖。
 * **系統的治理者**：定義專案的技術邊界與品質護欄，確保 AI 的產出符合團隊規範[^103][^127]。
@@ -137,11 +137,11 @@ SDD 並非一個全新的發明，而是將傳統軟體工程中「設計先行�
 | 評估指標 | 傳統開發 (Traditional Development) | Vibe Coding | 規格驅動開發 (Spec-Driven Development) |
 | :--- | :--- | :--- | :--- |
 | **核心理念** | 流程與紀律 | 速度與直覺 | 意圖與結構 |
-| **開發速度** | {{ cr(body="慢") }} | {{ cg(body="極快 (僅限原型)") }} | 快 (功能開發) |
-| **程式碼品質** | {{ cg(body="高") }} | {{ cr(body="低") }} | {{ cg(body="高") }} |
-| **可維護性** | 中（文件易過時） | {{ cr(body="極低") }} | {{ cg(body="高（活文件）") }} |
-| **技術債** | 中 | {{ cr(body="極高") }} | {{ cg(body="低") }} |
-| **文件** | 靜態，易與程式碼脫節 | {{ cr(body="幾乎沒有") }} | {{ cg(body="動態，與程式碼同步（活文件）") }} |
+| **開發速度** | {% <cr> %}慢{% </cr> %} | {% <cg> %}極快 (僅限原型){% </cg> %} | 快 (功能開發) |
+| **程式碼品質** | {% <cg> %}高{% </cg> %} | {% <cr> %}低{% </cr> %} | {% <cg> %}高{% </cg> %} |
+| **可維護性** | 中（文件易過時） | {% <cr> %}極低{% </cr> %} | {% <cg> %}高（活文件）{% </cg> %} |
+| **技術債** | 中 | {% <cr> %}極高{% </cr> %} | {% <cg> %}低{% </cg> %} |
+| **文件** | 靜態，易與程式碼脫節 | {% <cr> %}幾乎沒有{% </cr> %} | {% <cg> %}動態，與程式碼同步（活文件）{% </cg> %} |
 | **開發者角色** | 實作者、工程師 | 提示者、實驗者 | 架構師、審查者、指揮者 |
 | **適用場景** | 高度監管的行業、大型核心系統、遺留系統維護[^9][^71] | 快速原型驗證 (MVP)、個人專案、創意探索[^56][^86][^104] | 複雜功能開發、企業級應用、注重長期維護的新專案[^8][^25] |
 
@@ -168,32 +168,32 @@ SDD 並非一個全新的發明，而是將傳統軟體工程中「設計先行�
 
 總結而言，Spec-Driven Development 是 AI 時代下軟體工程嚴謹性的回歸與升級。對於資深工程師來說，這不是威脅，而是一個契機——一個將你從重複的編碼勞動中解放出來，讓你真正專注於架構、設計與品質，從而最大化自身經驗價值的歷史性機遇。
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 請以此流程為例進行完整的講解: 以 GitHub Copilot in VSCode 製作第一、二、三階段的 Spec docs 並加入 Git 版控中，以 GitHub Copilot in VSCode 規劃 tasks 並開為 GitHub Issue，此 Issue 會包含完整的開發 context 和範例程式邏輯。接下來工程師在本地驅動 Codex-CLI 讀取 Issue 內容進行實作且自動推送 PR，在 PR body 內撰寫實作報告，最終由工程師檢視合併，或者 request changes 後驅動新的 Codex-CLI 修正 PR。
 
 Note: 搭配 GitHub MCP 能允許讓 AI 操作 GitHub，將 DevOps 操作完全自動化。DevOps 平台非常適合揉合 SDD 使用。不要提供 pseudocode 、程式碼、指令，而是以自然語言回覆我。  
 Warn: 本指南不應涉及 GitHub Copilot Coding Agent，這是另一個完全不相關的產品。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 
 本報告深入剖析一個整合 GitHub Copilot 與 Codex CLI 的現代化規格驅動開發（Spec-Driven Development, SDD）工作流程。此流程展示了一種人機協作的混合模型，將開發過程精確地劃分為「人類指導下的 AI 規劃」與「AI 自主執行」兩個階段。
-{% end %}
+{% </chat> %}
 
 開發者首先在 VS Code 環境中，利用 GitHub Copilot 的上下文理解與程式碼生成能力，完成從需求定義、技術設計到任務拆解的規格文件（`requirements.md`, `design.md`, `tasks.md`），並將其轉化為一個包含完整開發脈絡的 GitHub Issue。接著，開發流程的重心轉移至本地執行的 Codex CLI，此 AI 代理（Agent）被賦予讀取該 GitHub Issue 的能力，自主完成程式碼實作、建立 Pull Request，並在 PR 內生成詳盡的實作報告。最後，人類工程師的角色昇華為最終的品質把關者，負責審查、批准合併，或提出修改建議以驅動 AI 進行迭代修正。此工作流程不僅體現了 SDD 的核心精神——「意圖即為真理來源」，更透過 GitHub 平台與模型上下文協定（Model Context Protocol, MCP）將開發與維運（DevOps）無縫整合，實現了從規格到交付的高度自動化與可追溯性，為複雜軟體專案提供了一個兼具速度、品質與治理的先進開發範式。
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 本章使用到以下工具：
 
 * [GitHub Copilot Chat in VS Code](https://code.visualstudio.com/docs/copilot/overview)
 * [OpenAI Codex CLI](https://github.com/openai/codex)
 * [GitHub MCP Server](https://github.com/github/github-mcp-server)
 * [GitHub CLI](https://cli.github.com/)
-{% end %}
+{% </alert> %}
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 我選中了 GitHub Copilot Chat + Codex CLI 的組合，是因為這是一套可以選擇串接本地或雲端 LLM 的工具組合。且它們在本文提到的範圍中較不具有獨特性，使得這個工作流程可以套用在其它類似的工具組合上。
-{% end %}
+{% </alert> %}
 
 ### 階段一：運用 GitHub Copilot 進行規格定義與任務規劃
 
@@ -209,9 +209,9 @@ Warn: 本指南不應涉及 GitHub Copilot Coding Agent，這是另一個完全�
 
 這個過程充分利用了 Copilot 作為「AI 配對程式設計師」的優勢，它擅長理解上下文、生成樣板程式碼以及輔助撰寫文件[^1063][^1084][^1127]。完成後，這三份 Markdown 文件會被提交至 Git 儲存庫，成為整個功能開發週期的「單一真理來源」，確保所有後續工作都有據可依。
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 這裡不需要是「三份」文件，我更推薦撰寫詳細完整的 wiki，同時供 AI 和人類開發夥伴參考。並且要確實的進版控，和程式碼放在一起，確保開發時它們能夠隨時被 AI 查閱，或者方便帶入脈絡中。
-{% end %}
+{% </alert> %}
 
 #### 建立可執行的 GitHub Issue
 
@@ -223,11 +223,11 @@ Warn: 本指南不應涉及 GitHub Copilot Coding Agent，這是另一個完全�
 
 最終產出的 GitHub Issue，成為連接「規劃階段」與「執行階段」的關鍵橋樑。
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 我有一份專門用來產出高品質 GitHub Issue 的 GitHub Copilot prompt，在此提供給讀者參考
 
 [create-plan.prompt.md - jim60105/copilot-prompt](https://github.com/jim60105/copilot-prompt/blob/master/.github/prompts/create-plan.prompt.md)
-{% end %}
+{% </alert> %}
 
 ### 階段二：Codex CLI 的自主實作與迭代
 
@@ -238,9 +238,9 @@ Warn: 本指南不應涉及 GitHub Copilot Coding Agent，這是另一個完全�
 開發者在自己的本地終端機中，於已複製（Clone）的專案目錄下啟動 Codex CLI[^1003][^1111]。
 
 * **任務啟動**：開發者向 Codex CLI 下達一個初始指令，要求它讀取並執行前一階段建立的 GitHub Issue。~~雖然直接從 URL 讀取 Issue 內容的功能有時不穩定[^1017][^1114]，但更可靠的做法是將 Issue 的完整內容複製貼上至終端機，或將其儲存為本地檔案後提供給 Codex CLI。~~
-  {% alert(edit=true) %}
+  {% <alert edit={true}> %}
   不，透過 GitHub MCP 或是 GitHub CLI 讀取 Issue 內容的表現非常穩定，請直接這麼做。
-  {% end %}
+  {% </alert> %}
 * **自主執行**：Codex CLI 作為一個本地運行的代理，被授權讀取本地檔案系統[^1003][^1007][^1022]。它會解析 Issue 中的所有上下文，包括需求、設計、任務清單和程式碼範例。接著，它會以 `auto-edit` 或 `full-auto` 模式開始工作，自主地修改程式碼、建立新檔案、安裝相依套件，並執行測試指令[^1012][^1015][^1025]。所有操作都在一個安全的沙箱環境中進行，以防止意外的系統級變更[^1012][^1015]。
 
 #### 自動化 PR 建立與報告生成
@@ -255,11 +255,11 @@ Warn: 本指南不應涉及 GitHub Copilot Coding Agent，這是另一個完全�
     * 執行的關鍵指令與其輸出日誌。
     * 引用其修改或參考過的檔案路徑與行號，提供完整的可驗證性與可追溯性[^1005]。
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 這是用來實作 Issue 並提交 PR 的 prompt
 
 [implement-plan.prompt.md - jim60105/copilot-prompt](https://github.com/jim60105/copilot-prompt/blob/master/.github/prompts/implement-plan.prompt.md)
-{% end %}
+{% </alert> %}
 
 ### 階段三：人類審查與修正循環
 
@@ -294,13 +294,13 @@ AI 完成了初步的實作與報告後，控制權再次交還給人類工程�
 #### 優勢與挑戰
 
 * **優勢**：
-  * **{{cg(body="職責分離")}}**：明確區分了 Copilot 在 IDE 中的「規劃輔助」角色和 Codex CLI 在終端機的「自主執行」角色，避免了單一工具的權責不清。
-  * **{{cg(body="高度可追溯")}}**：從規格文件到 GitHub Issue，再到 PR 的每一次提交，都建立了清晰的連結，極大地方便了後續的維護與審計。
-  * **{{cg(body="提升開發者價值")}}**：將開發者從繁瑣的編碼工作中解放出來，使其能更專注於架構設計、需求分析和品質控制等高價值活動。
+  * **{% <cg> %}職責分離{% </cg> %}**：明確區分了 Copilot 在 IDE 中的「規劃輔助」角色和 Codex CLI 在終端機的「自主執行」角色，避免了單一工具的權責不清。
+  * **{% <cg> %}高度可追溯{% </cg> %}**：從規格文件到 GitHub Issue，再到 PR 的每一次提交，都建立了清晰的連結，極大地方便了後續的維護與審計。
+  * **{% <cg> %}提升開發者價值{% </cg> %}**：將開發者從繁瑣的編碼工作中解放出來，使其能更專注於架構設計、需求分析和品質控制等高價值活動。
 * **挑戰**：
-  * **{{cr(body="上下文傳遞的保真度")}}**：流程的成敗高度依賴於 GitHub Issue 中上下文的品質。如果 Issue 描述不清或有歧義，Codex CLI 的執行結果可能偏離預期[^1028][^1123]。
-  * **{{cr(body="工具鏈的穩定性")}}**：此流程依賴多個工具的協同工作，任何一個環節（如 API 連線、工具版本相容性）出現問題都可能中斷流程[^1026][^1129]。
-  * **{{cr(body="對 AI 的過度信任")}}**：即使 AI 能夠生成報告並通過測試，其程式碼仍可能包含隱蔽的邏輯錯誤或安全漏洞，人類的最終審查依然不可或缺。
+  * **{% <cr> %}上下文傳遞的保真度{% </cr> %}**：流程的成敗高度依賴於 GitHub Issue 中上下文的品質。如果 Issue 描述不清或有歧義，Codex CLI 的執行結果可能偏離預期[^1028][^1123]。
+  * **{% <cr> %}工具鏈的穩定性{% </cr> %}**：此流程依賴多個工具的協同工作，任何一個環節（如 API 連線、工具版本相容性）出現問題都可能中斷流程[^1026][^1129]。
+  * **{% <cr> %}對 AI 的過度信任{% </cr> %}**：即使 AI 能夠生成報告並通過測試，其程式碼仍可能包含隱蔽的邏輯錯誤或安全漏洞，人類的最終審查依然不可或缺。
 
 ### 結論與未來展望
 
@@ -385,11 +385,11 @@ AI 完成了初步的實作與報告後，控制權再次交還給人類工程�
 [^1127]: [OpenAI Codex vs. GitHub Copilot: Choosing the Right Fit](https://www.dhiwise.com/post/openai-codex-vs-github-copilot-a-practical-coding-showdown)
 [^1129]: [How do I troubleshoot errors or issues when using Codex CLI?](https://milvus.io/ai-quick-reference/how-do-i-troubleshoot-errors-or-issues-when-using-codex-cli)
 
-{% alert(note=true) %}
+{% <alert note={true}> %}
 相關文章延伸閱讀
 
 * [OpenSpec 深度解析：把「規格」從聊天記錄裡救出來的 SDD 框架](@/AI/openspec-sdd-repo-first-spec-engineering/index.md)
 * [OpenSpec 團隊導入實戰指南：從安裝到第一個 PR 的完整教學](@/AI/openspec-team-adoption-practical-guide/index.md)
 * [規格驅動開發 (Spec-Driven Development) 與 AI 協作全流程實戰](@/AI/sdd-ai-copilot-codex-devops-workflow.md) (本文)
 * [2026 年 AI CLI 編碼工具價格大比拼：Claude Code、Codex CLI、Gemini CLI、GitHub Copilot](@/AI/ai-cli-coding-tool-pricing-comparison-2026/index.md)
-{% end %}
+{% </alert> %}

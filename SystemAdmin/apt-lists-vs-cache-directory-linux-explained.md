@@ -12,17 +12,17 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/iqQLfxe2VLU9cpdhCAD939?invite=dOLYGeJyZJqVX>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 在寫 Containerfile 時常要 mount 或 clear cache，但以前都不曉得這兩個資料夾具體存些什麼 🫠
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 explain /var/lib/apt/lists and /var/cache/apt , which directory store what
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在 Debian 和 Ubuntu 系統中，`/var/lib/apt/lists` 和 `/var/cache/apt` 是兩個重要的目錄，分別用於存儲不同類型的資料。
-{% end %}
+{% </chat> %}
 
 ## **/var/lib/apt/lists**
 

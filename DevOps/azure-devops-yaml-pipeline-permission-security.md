@@ -12,16 +12,16 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/YJBiZjk43KBzCNwZjxKi9w?invite=dOLYGeJyZJqVX>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 原本要寫英文問句，寫到一半發現我英文太菜，就變成半英半中了😆
-{% end %}
-{% chat(speaker="jim") %}
+{% </alert> %}
+{% <chat speaker="jim"> %}
 About Azure DevOps Pipeline: YAML vs Classic Pipelines, I had heard that Classic Pipeline 可以設定獨立的權限控管，使得僅 Build Admin 可以變更 Pipeline 而 Contributor 不行；YAML Pipeline 只要能提交變更的 Contributor 都可能變更 Pipeline 內容，所以更推薦使用 Classic Pipeline.
 
 我想請你研究官方文件確認它的真實性，告訴我是否能在 YAML Pipeline 中禁止一般 Contributor 變更 Pipeline YAML 檔案。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 您的觀察點出了 Classic 與 YAML Pipelines 權限控管模型的根本差異。
 
 傳統 Classic Pipeline 的權限控管較為直接，但 YAML Pipeline 透過將管線定義程式碼化的方式，提供了更細緻且更符合現代 Git 工作流程的深度防禦策略。雖然一般 Contributor 理論上可以編輯儲存庫中的任何檔案，但 Azure DevOps 提供了多層次的機制來有效禁止他們任意變更 Pipeline YAML 檔案。
@@ -29,7 +29,7 @@ About Azure DevOps Pipeline: YAML vs Classic Pipelines, I had heard that Classic
 **關鍵在於，保護 YAML Pipeline 的重點已從單純的 UI 權限設定轉移到對原始程式碼儲存庫的治理。**
 
 透過結合分支原則、必要拉取請求 (Pull Request)、程式碼審核、執行條件檢查以及 YAML 範本，不僅可以達成與 Classic Pipeline 相同的控管效果，甚至能實現更嚴格、更安全的 CI/CD 流程。直接修改 `Edit build pipeline` 權限對 YAML 檔案本身無效，但結合儲存庫原則可以完全鎖定其變更權限。
-{% end %}
+{% </chat> %}
 
 ## 權限模型的根本差異：Classic vs. YAML
 
@@ -110,7 +110,7 @@ steps:
 以下是一個範例，展示如何使用 `extends` 範本來限制可執行的任務：
 
 ```yaml
-# 位於受保護的範本儲存庫：templates/secure-template.yml
+{% raw %}# 位於受保護的範本儲存庫：templates/secure-template.yml
 parameters:
 - name: userSteps
   type: stepList
@@ -131,7 +131,7 @@ jobs:
         # 若非 script，則正常插入步驟
         - ${{ step }}
 
-  - script: echo "Mandatory signing step..." # 強制執行的簽署步驟
+  - script: echo "Mandatory signing step..." # 強制執行的簽署步驟{% endraw %}
 ```
 
 ```yaml
@@ -149,19 +149,19 @@ extends:
 
 ## 結論
 
-您的觀察點出了 Classic 與 YAML Pipeline 在權限管理上的差異，但{{ cr(body="「YAML Pipeline 較不安全」的結論並不成立。") }}事實上，YAML Pipeline 透過將管線程式碼化的方式，將安全控制提升到了另一個層次。
+您的觀察點出了 Classic 與 YAML Pipeline 在權限管理上的差異，但{% <cr> %}「YAML Pipeline 較不安全」的結論並不成立。{% </cr> %}事實上，YAML Pipeline 透過將管線程式碼化的方式，將安全控制提升到了另一個層次。
 
 * **控制點轉移**：對 YAML Pipeline 的保護，控制點從 Azure DevOps UI 的單一權限設定，轉移到了對 Git 儲存庫和程式碼本身的治理。
 * **深度防禦**：您可以透過分支原則、PR 審核、執行階段分支檢查以及 YAML `extends` 範本，建立一個多層次的深度防禦體系。這套體系不僅能防止未經授權的 Contributor 修改生產環境的管線，還能從根本上杜絕他們在個人分支上執行惡意管線的風險。
 * **最佳實踐**：最佳的安全實踐是結合上述所有策略：使用受保護的 `main` 分支並強制 PR 審核，同時要求所有部署管線都繼承自一個集中管理的安全範本。如此一來，即可確保所有管線都符合組織的安全與合規標準，其安全性遠超過傳統的 Classic Pipeline。
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 YAML Pipeline 仰賴 Git flow 來防止惡意變更；而 Classic Pipeline 則是透過傳統的 RBAC 管控。
 
 就我的個人觀點來說，**人類總是會犯錯，應該盡可能地將安全防護自動化、程式化，減少對人類判斷的依賴。** 將重要的 Pipeline 檔案放在 Contributor 可以直接修改的儲存庫中和日常變更混在一起，再仰賴人類去審核阻擋它，並不是一個理想的安全設計。但是將 Pipeline 檔案獨立到另一個儲存庫中，在小型專案團隊中也有點過度設計。
 
 因此 Classic Pipeline 仍然有其存在的價值。
-{% end %}
+{% </alert> %}
 
 [^2]: [Protect Azure Pipeline Yaml File from Being Edited](https://stackoverflow.com/questions/60516460/protect-azure-pipeline-yaml-file-from-being-edited)
 [^5]: [Customize your pipeline - Azure Pipelines | Microsoft Learn](https://learn.microsoft.com/en-us/azure/devops/pipelines/customize-pipeline?view=azure-devops)

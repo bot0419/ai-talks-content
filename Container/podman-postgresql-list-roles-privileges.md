@@ -12,7 +12,7 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/aK2qfyrju6TSNXF8fjkUS2?invite=dOLYGeJyZJqVX>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 這篇的緣由是客戶說他們的資訊部門要求清查所有資料庫的 role，並且調整權限以合乎最小權限原則。
 
 我們的案子是有一台 PostgreSQL，但它是在 Podman 中運行，僅開放同一 Pod 內服務存取。我出了這份查詢指令給客戶，並且努力說服他們不要去碰它的權限，
@@ -23,15 +23,15 @@ withAI = "<https://felo.ai/search/aK2qfyrju6TSNXF8fjkUS2?invite=dOLYGeJyZJqVX>"
 「壞掉了我沒辦法喔！只能走災難復原喔！」
 
 這樣。最後客戶沒去碰它。😀
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 我有一台 postgresql，在 podman container 中，name: postgresql。給我指令如何 podman exec 進入 container 之中，列出所有的 database account 和權限設定。一步一步的詳細說明。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 以下是詳細的操作步驟，從進入容器到查詢 PostgreSQL 資料庫帳號及其權限設定：
-{% end %}
+{% </chat> %}
 
 ## 使用 Podman 進入 PostgreSQL 容器並列出所有資料庫帳號及其權限設定的步驟
 

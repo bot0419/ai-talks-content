@@ -12,13 +12,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/PToJh2VpUzAogCqot7FvGR?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 解釋 snap package 和 flatpak 比較，著重在 snap
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在 Linux 環境中，Snap 和 Flatpak 是兩種流行的應用程式包管理系統，各自有其特點和優勢。以下是對這兩者的比較，特別著重於 Snap 的特性。
-{% end %}
+{% </chat> %}
 
 ## Snap Package 和 Flatpak 的比較
 
@@ -62,13 +62,13 @@ Snap 和 Flatpak 各有其優缺點，選擇哪一種包管理系統取決於用
 [^8]: [Linux 上的 AppImage、Snap、Flatpak 之间的区别和联系 - Undefined443 - 博客园](https://www.cnblogs.com/Undefined443/p/18337873)
 [^9]: [Flatpak vs. Snap. 違いと特性](https://zenn.dev/ykesamaru/articles/a9586cc52a376e)
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 Snap 的啟動時間慢的原因是什麼？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 Snap 應用程式的啟動時間較慢的原因主要有以下幾個方面：
-{% end %}
+{% </chat> %}
 
 ## Snap 應用程式的啟動時間較慢的原因
 

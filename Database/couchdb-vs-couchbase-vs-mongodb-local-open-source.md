@@ -12,20 +12,20 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/j5D9izCYTMhb38TQKgShpx?invite=dOLYGeJyZJqVX>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 CouchDB 是基於 HTTP RESTful API 設計，從 client 直連 DB  
 超酷！ 😎
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 analyze Apache CouchDB vs Couchbase (community self-host edition) vs Mongodb
 Focus on the differences between these three DBs and the considerations in architecture selection.
 I will use it in an open source project, without the need for enterprise support services, and I will not use online service, the project needs to be deployed entirely locally.
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 CouchDB、Couchbase（社群自架版）與 MongoDB 都是主流的開源 NoSQL 文件型資料庫，但它們在架構設計、功能特性、部署彈性、同步機制、查詢能力與開發者生態圈等方面有顯著差異。針對完全本地部署、無需企業級支援、專注於開源專案的情境，選擇合適的資料庫需考慮資料一致性、可用性、擴展性、查詢複雜度、同步需求與開發便利性等多重因素。
-{% end %}
+{% </chat> %}
 
 ## 1. 架構與設計理念
 

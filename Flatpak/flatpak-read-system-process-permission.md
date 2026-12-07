@@ -15,18 +15,18 @@ withAI = "<https://felo.ai/search/FL3rE5r6spxkdLhC9wGsZg?invite=dOLYGeJyZJqVX>"
   [extra.comments]
   id = "agzcxy63x37i00vx"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 問這個問題是因為我想要讓 Discord Flatpak 版能抓到運行中的遊戲，然而並沒有弄成功。  
 若有人成功了希望能在下方回覆區跟我分享一下，我非常想知道。
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 flatpak 我要開放使應用能「讀取已開啟的程式」的權限，請問是哪個權限，並給我指令
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 Flatpak 應用程式預設在沙盒環境中執行，無法讀取系統中正在執行的程序列表。根據搜尋結果，這是 Flatpak 的安全設計，目的是隔離應用程式以提高系統安全性。
-{% end %}
+{% </chat> %}
 
 ## 關於讀取系統程序的權限
 
@@ -77,9 +77,9 @@ flatpak override --filesystem=/proc 應用程式ID
 
 如果您能分享您具體需要哪個應用程式讀取系統程序列表，可能會有更具體的解決方案。
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 請閱讀[這篇 issue](https://github.com/flatpak/flatpak/issues/3922) 了解更多。
-{% end %}
+{% </alert> %}
 
 [^1]: [使用Flatpak安裝Linux軟體，最常遇到的就是權限問題了 ...](https://www.threads.net/@ivonhuang_ig/post/DC8dksYT0xR/%E4%BD%BF%E7%94%A8flatpak%E5%AE%89%E8%A3%9Dlinux%E8%BB%9F%E9%AB%94%E6%9C%80%E5%B8%B8%E9%81%87%E5%88%B0%E7%9A%84%E5%B0%B1%E6%98%AF%E6%AC%8A%E9%99%90%E5%95%8F%E9%A1%8C%E4%BA%86flatpak%E9%A0%90%E8%A8%AD%E6%98%AF%E6%B2%99%E7%9B%92%E9%9A%94%E9%9B%A2%E7%9A%84%E5%81%87%E8%A8%ADflatpak%E8%BB%9F%E9%AB%94%E6%B2%92%E6%9C%89%E8%80%83%E6%85%AE%E5%A5%BD%E6%AC%8A%E9%99%90%E8%A8%AD%E8%A8%88%E9%82%A3%E5%B0%B1%E6%9C%83%E6%9C%89%E7%89%B9%E5%AE%9A%E7%9B%AE%E9%8C%84%E7%9A%84%E6%AA%94%E6%A1%88%E7%84%A1%E6%B3%95%E8%AE%80%E5%8F%96)
 [^6]: [無法開啟檔案？用Flatseal調整Linux Flatpak應用程式權限 ...](https://ivonblog.com/posts/flatseal-flatpak-permission/)

@@ -19,20 +19,20 @@ providers = [ "Felo Search" ]
 withAI = "<https://felo.ai/search/YyHPp6unwvsnaVwkFsWb9K?invite=dOLYGeJyZJqVX>"
 featured = true
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 其實在寫 Kotlin 的不是我，是另一位認識的網友。  
 我幫他 code review 之後發現 repository 沒有一起實作 UoW。
 
 我的問句是一種 *使用 AI 來產生詳細指引* 的提問法，當資深人員在產出指南給新人時非常適合這種提示詞技巧。
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 解釋 Unit of Work 的意義，和 Repository Pattern 為什麼會一起使用。並說明使用 kotlin 推薦的 ORM 如何實作它們。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 本報告旨在闡釋 Unit of Work (UoW) 模式的意義，以及其與 Repository 模式協同使用的原因。同時，將說明如何運用 Kotlin 語言中推薦的物件關聯對應 (ORM) 框架來實作這兩種模式。
-{% end %}
+{% </chat> %}
 
 Repository 模式主要用於抽象化資料存取邏輯，提供一個中介層來隔離應用程式的業務邏輯與資料庫互動的細節 [^74][^84]。Unit of Work 模式則專注於管理單一業務交易中的所有資料變更操作，確保這些操作要麼全部成功提交，要麼在發生錯誤時全部回滾，從而維護資料的一致性與完整性 [^14][^45]。這兩種模式結合使用，能夠建立一個職責分明、易於測試且更具彈性的資料存取層 [^11][^107]。
 
@@ -108,9 +108,9 @@ Repository 模式和 Unit of Work 模式經常一起使用，因為它們共同�
 
 許多 ORM 框架（如 Entity Framework）的 `DbContext` 或 Session 物件本身就隱含了 Unit of Work 的功能，例如 EF 中的 `SaveChanges()` 方法就扮演了 UoW 中 `commit()` 的角色 [^71][^112]。
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 Entity Framework 是 C# .NET 的 ORM，Kotlin 小夥伴請略過它。
-{% end %}
+{% </alert> %}
 
 ## 使用 Kotlin 和 ORM 實作 (Implementation with Kotlin and ORM)
 

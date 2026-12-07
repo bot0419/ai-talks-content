@@ -12,17 +12,17 @@ providers = [ "ChatGPT" ]
 [extra]
 withAI = "<https://chatgpt.com/share/690d9772-61ec-8005-b8c2-62183069c3a1>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 when using github coding agent, how to allow playwright MCP to get access to external hosts such as CDN? I don't mind allowing * although it may have security issue. Please guide me do the setup on GitHub.
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="chatgpt") %}
+{% <chat speaker="chatgpt"> %}
 可以的！
 
 重點做法是：在你的 GitHub 儲存庫裡為 Copilot coding agent 加上一個自訂的 Playwright MCP 設定，並在參數裡加上 `--allowed-hosts *`（或列出你要允許的網域清單），讓瀏覽器可以連到外部主機／ CDN。
 
 下面一步一步帶你在 GitHub 上完成設定。
-{% end %}
+{% </chat> %}
 
 ## 為 Playwright MCP 開外網存取（含萬用字元）
 

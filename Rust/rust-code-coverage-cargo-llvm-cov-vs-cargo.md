@@ -12,13 +12,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/5asxbGvRnbJgTqQxmgj3ZF?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 `cargo llvm-cov` vs `cargo-tarpaulin`，請你介紹一下它們的特色和區別，只選一個的話要如何選擇
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 根據搜尋結果，我將詳細分析相關問題。
-{% end %}
+{% </chat> %}
 
 `cargo llvm-cov` 和 `cargo-tarpaulin` 都是 Rust 社群中用於衡量程式碼覆蓋率的重要工具。`cargo llvm-cov` 利用 LLVM 的原始碼級別覆蓋率工具，提供精確的行覆蓋率和區域覆蓋率，並且對程序化巨集（proc-macros）和文件測試（doc tests）有良好支援 [^3][^6][^29][^95]。相較之下，`cargo-tarpaulin` 是一個歷史較久的工具，名稱源於覆蓋貨物的防水布，傳統上在 Linux x86_64 環境中運作良好，並致力於提供分支覆蓋等功能 [^2][^28][^39][^40][^58]。近年來，`cargo-llvm-cov` 因其報告的準確性和更現代化的底層技術而受到更多關注 [^5][^7][^15][^17]。
 
@@ -93,9 +93,9 @@ withAI = "<https://felo.ai/search/5asxbGvRnbJgTqQxmgj3ZF?invite=dOLYGeJyZJqVX>"
 
 目前來看，對於大多數 Rust 專案，如果追求準確性、詳細的覆蓋資訊（包含區域覆蓋）以及更好的平台支援，`cargo llvm-cov` 會是更優先的選擇 [^15][^17][^82][^88]。儘管分支覆蓋率在兩個工具中都還不是完美狀態，但 `cargo-llvm-cov` 在其他方面的優勢使其更具吸引力。如果專案有嚴格限制必須在特定舊環境的穩定版 Rust 上使用 `cargo-tarpaulin` 且無法升級，則可繼續使用後者，但應了解其可能的限制。
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 我後來在 [subx-cli](https://github.com/jim60105/subx-cli) 專案中採用 cargo llvm-cov
-{% end %}
+{% </alert> %}
 
 [^1]: [Cargo llvm-cov 项目常见问题解决方案 - CSDN博客](https://blog.csdn.net/gitblog_00454/article/details/144391876)
 [^2]: [xd009642/tarpaulin: A code coverage tool for Rust projects](https://github.com/xd009642/tarpaulin)

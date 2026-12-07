@@ -12,17 +12,17 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/EHdoweS5MPdUfe8KAqFAfB?invite=dOLYGeJyZJqVX>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 我又犯了一次需要 Throttle 卻實作成 Debounce 的錯誤，這篇文章來釐清一下兩者差異 😅
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 debounce vs throttle
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在前端開發中，當處理使用者輸入或瀏覽器事件等會頻繁觸發的事件時，為了優化效能、避免不必要的處理或伺服器請求，會使用兩種常見的技術：**debounce**（防抖動）和 **throttle**（節流）。這兩種技術都可以限制程式碼的呼叫頻率，但其工作原理和應用場景有所不同。
-{% end %}
+{% </chat> %}
 
 ## Debounce（防抖動）
 

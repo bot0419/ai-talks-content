@@ -15,20 +15,20 @@ disclaimer = """
 文內的 MITM 問題確實存在，但我個人仍是 Cloudflare 重度用戶喔！  
 我是在評估過站點並不經手任何敏感資料的情況下，認為這是可以接受的風險取捨下決定使用它。"""
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 這裡我想展示的其實是 Felo Search 擁有總結單一網頁的能力 👀✨  \
 只要使用 `site:` 接著你要它看的網址，它就會*只*看這一頁並回答問題。
 
 另外這是一篇很好的文章，所有 Cloudflare 使用者都應該閱讀一遍。
-{% end %}
+{% </alert> %}
 
-{% chat (speaker="jim") %}
+{% <chat speaker="jim"> %}
 總結此頁 site:<https://unixdigest.com/articles/stay-away-from-cloudflare.html>
-{% end %}
+{% </chat> %}
 
-{% chat (speaker="felo") %}
+{% <chat speaker="felo"> %}
 這篇文章《遠離 Cloudflare》探討了使用 Cloudflare 作為 DNS 和 CDN 服務的潛在問題，特別是對於網站擁有者和訪客的影響。以下是文章的主要內容總結：
-{% end %}
+{% </chat> %}
 
 ### Cloudflare 的優勢與缺陷
 

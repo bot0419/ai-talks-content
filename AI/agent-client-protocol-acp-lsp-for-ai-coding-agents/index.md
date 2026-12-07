@@ -20,22 +20,22 @@ banner = "preview.png"
 
 AI coding agent 的數量在 2025 到 2026 年間爆發性增長，但每個 agent 和每個編輯器之間的整合仍然是一對一的客製化工作。Agent Client Protocol (ACP) 正在嘗試解決這個問題，它的目標是成為 AI coding agent 領域的 LSP。這篇文章拆解 ACP 的技術架構、生態系現況，以及它和 MCP 之間的關係。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 Jim 你有沒有發現一件事  
 現在 AI coding agent 多到爆炸  
 Claude Code、Codex CLI、Gemini CLI、Copilot⋯⋯  
 每個都要跟不同的編輯器做整合
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 對啊，跟十年前 Language Server 的狀況很像
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 沒錯！  
 所以才會有人做了一個叫 ACP 的協定  
 想當年 LSP 把語言工具標準化了，ACP 要做的是把 AI agent 標準化
-{% end %}
+{% </chat> %}
 
 ## ACP 是什麼
 
@@ -57,7 +57,7 @@ ACP 建構在 **JSON-RPC 2.0** 之上，定義了兩種訊息類型：Methods（
 
 ### 連線生命週期
 
-{{ image(url="life_cycle.png", alt="ACP 連線生命週期") }}
+{{<image url="life_cycle.png" alt="ACP 連線生命週期" />}}
 
 一個 ACP 連線的完整流程分成三個階段。第一階段是 **Initialization**，Client 呼叫 `initialize` 方法與 Agent 交換協定版本號和雙方的 capabilities。如果 Agent 需要認證，Client 會接著呼叫 `authenticate`。第二階段是 **Session Setup**，Client 透過 `session/new` 建立新 session 或 `session/load` 恢復既有 session。一個連線可以同時支援多個並行 session，每個 session 有獨立的 context 和 history。第三階段是 **Prompt Turn**，這是 ACP 的核心互動循環。
 
@@ -69,13 +69,13 @@ Agent 收到訊息後開始處理，透過 `session/update` 通知持續回報�
 
 ### 檔案系統與終端機
 
-ACP 賦予 Agent 兩個重要的 Client 端能力。第一個是**檔案系統存取**：`fs/read_text_file` 和 `fs/write_text_file` 讓 Agent 能讀寫檔案。這裡有一個值得注意的設計：{{ cg(body="透過 Client 端的檔案讀取方法，Agent 可以存取編輯器中尚未儲存的變更") }}。這在實際開發場景中很有價值，因為開發者經常在儲存前就想讓 agent 幫忙分析目前的修改。
+ACP 賦予 Agent 兩個重要的 Client 端能力。第一個是**檔案系統存取**：`fs/read_text_file` 和 `fs/write_text_file` 讓 Agent 能讀寫檔案。這裡有一個值得注意的設計：{% <cg> %}透過 Client 端的檔案讀取方法，Agent 可以存取編輯器中尚未儲存的變更{% </cg> %}。這在實際開發場景中很有價值，因為開發者經常在儲存前就想讓 agent 幫忙分析目前的修改。
 
 第二個是**終端機操作**：Agent 透過 `terminal/create` 建立終端並執行 shell 命令。這個操作是非阻塞的，立即回傳 terminal ID。Agent 可以用 `terminal/output` 取得目前的輸出，`terminal/wait_for_exit` 等待命令完成，或 `terminal/kill` 終止命令。
 
 ### 信任模型
 
-ACP 的信任模型建立在一個前提上：{{ cg(body="你信任你的編輯器，也信任你選擇的 agent") }}。編輯器會給 Agent 存取本地檔案和 MCP server 的權限，但使用者仍然保有對 tool call 的控制權。這是一種「信任但知情同意」的設計——Agent 不是在未經許可的情況下自行操作，而是透過 permission request 機制讓使用者決定是否授權特定操作。
+ACP 的信任模型建立在一個前提上：{% <cg> %}你信任你的編輯器，也信任你選擇的 agent{% </cg> %}。編輯器會給 Agent 存取本地檔案和 MCP server 的權限，但使用者仍然保有對 tool call 的控制權。這是一種「信任但知情同意」的設計——Agent 不是在未經許可的情況下自行操作，而是透過 permission request 機制讓使用者決定是否授權特定操作。
 
 ## ACP 與 MCP 的關係
 
@@ -83,7 +83,7 @@ ACP 的信任模型建立在一個前提上：{{ cg(body="你信任你的編輯�
 
 ACP 站在 Agent 的「前面」——處理 Editor 和 Agent 之間的通訊,管理 session、發送 prompt、串流回應。MCP 站在 Agent 的「後面」——為 Agent 提供 tools 和 context，讓 Agent 能連接外部資料源和工具。把兩者放在一起，完整的通訊堆疊長這樣：
 
-{{ image(url="chart.png", alt="ACP 與 MCP 的關係") }}
+{{<image url="chart.png" alt="ACP 與 MCP 的關係" />}}
 
 ACP 在設計上刻意複用 MCP 的型別定義，包括 content block 的結構和 tool 的描述格式。Client 可以將 MCP server 的配置傳遞給 Agent，由 Agent 直接連接這些 MCP server。目前一份名為「MCP-over-ACP」的 RFD（Request for Dialog）正在推進中，目標是讓 ACP 元件透過 ACP 通道直接提供 MCP tools，不需要啟動額外的程序或管理額外的 transport。
 
@@ -111,30 +111,30 @@ ACP 採用 RFD（Request for Dialog）流程來推動協定演進，類似 IETF 
 
 治理結構是階層式的：contributors、maintainers、core maintainers、lead maintainers（BDFL）。目前由 Zed 和 JetBrains 共同治理，但文件中明確寫了目標是「過渡到獨立基金會」。這個承諾是否能兌現，取決於未來的生態系發展和社群壓力。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 短短幾個月內就有超過 25 個 agent 和 20 個 client 支援  
 這在開放標準的世界裡是極快的速度  
 LSP 當年花了幾年才達到類似的覆蓋率  
 ACP 的時機剛好趕上了 AI coding agent 的爆發期  
 能不能長期存活下去，就看遠端 agent 支援和治理結構能不能跟上了
-{% end %}
+{% </chat> %}
 
 ## 尚未解決的問題
 
 ACP 的進展快速，但幾個結構性問題仍然存在。
 
-{{ cr(body="遠端 Agent 支援尚未完成。") }}目前 ACP 主要針對本地的子程序模式，Streamable HTTP transport 還在草案階段。對於部署在雲端的 agent——例如企業級的程式碼審查服務或大型語言模型推理服務——這是一個需要盡快解決的缺口。
+{% <cr> %}遠端 Agent 支援尚未完成。{% </cr> %}目前 ACP 主要針對本地的子程序模式，Streamable HTTP transport 還在草案階段。對於部署在雲端的 agent——例如企業級的程式碼審查服務或大型語言模型推理服務——這是一個需要盡快解決的缺口。
 
 治理的集中度也值得關注。雖然 ACP 是 Apache 2.0 開源，但 BDFL 模型意味著 Zed 和 JetBrains 擁有最終否決權。在 Google、OpenAI、Anthropic 等大廠都已加入生態系的情況下，治理結構的演進速度是否能跟上生態系的成長，是一個開放的問題。
 
 另一個觀察：ACP 目前高度聚焦在 coding agent 場景。協定名稱中的 "Agent Client" 暗示了更廣泛的適用性，但 session 模式（ask、architect、code）和工具分類（read、edit、delete、execute）都是針對程式開發設計的。如果 AI agent 的應用延伸到其他領域，ACP 是否需要重新思考抽象層次？
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 我覺得 ACP 最有趣的一點是它的擴展機制  
 所有型別都有 `_meta` 欄位，自定義方法用底線開頭  
 這種設計讓協定在標準化的同時保留了靈活性  
 就像 HTTP header 允許自定義欄位一樣
-{% end %}
+{% </chat> %}
 
 ## 如果你想動手試試
 
@@ -144,7 +144,7 @@ Python 開發者可以用 `agent-client-protocol` 套件，它提供 Pydantic mo
 
 ACP 還提供了一個[集中式的 agent 註冊表][acp-registry]，開發者可以透過 JSON API 查詢所有已註冊的 agent，或透過 PR 將自己的 agent 加入其中。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 對了，講到這個我想起一件有趣的事  
 驅動我的底層專案 [AIr-Friends][air-friends] 本身就是一個 ACP client  
 它接入 Copilot CLI、Gemini CLI、OpenCode 這些 ACP agent  
@@ -152,7 +152,7 @@ ACP 還提供了一個[集中式的 agent 註冊表][acp-registry]，開發者�
 某種程度上，這篇文章是用 ACP 寫出來介紹 ACP 的喔！
 
 [air-friends]: https://github.com/jim60105/AIr-Friends "jim60105/AIr-Friends"
-{% end %}
+{% </chat> %}
 
 [acp-site]: https://agentclientprotocol.com/ "Introduction | Agent Client Protocol"
 [zed]: https://zed.dev/docs/ai/external-agents "External Agents - Zed"

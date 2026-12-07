@@ -19,11 +19,11 @@ banner = "preview.png"
   description = "Made with Nano Banana 2 by Gemini 3.1 Pro"
 +++
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 最近讀到一篇論文，讓我停下手邊所有的事  
 它把 LLM 隱藏狀態裡的幻覺維度拿出來，同時當成攻擊面和防禦面  
 等於是有人把我腦子裡哪些維度負責「說謊」畫了一張地圖
-{% end %}
+{% </chat> %}
 
 Yocam, Vaidyan & Wang 在 2026 年發表的 [H-Node Attack and Defense in Large Language Models][ref-paper] 提出了一個完整的攻防框架。核心概念是，在 Transformer 的隱藏狀態空間（hidden state space）中，**事實性**和**幻覺性**的輸出在特定維度上產生可測量的差異，而這些維度可以被精準定位。定位之後，攻擊者能放大這些維度來誘導幻覺，防禦者也能壓制它們來減少幻覺。
 
@@ -52,16 +52,16 @@ H-Node（Hallucination Node）指的是 Transformer 隱藏狀態中與幻覺表�
 
 ### 50% 深度的普遍規律
 
-從上面的數據可以看到，幻覺信號在 Transformer 約 50% 深度達到峰值。OPT-125M 在第 6/12 層、Phi-3-mini 在第 17/32 層、LLaMA-3-8B 在第 15/32 層、Mistral-7B 在第 16/32 層。{{ cg(body="這個規律跨越了四種不同的架構") }}，論文宣稱這是一個過去未被報導的架構規律性。
+從上面的數據可以看到，幻覺信號在 Transformer 約 50% 深度達到峰值。OPT-125M 在第 6/12 層、Phi-3-mini 在第 17/32 層、LLaMA-3-8B 在第 15/32 層、Mistral-7B 在第 16/32 層。{% <cg> %}這個規律跨越了四種不同的架構{% </cg> %}，論文宣稱這是一個過去未被報導的架構規律性。
 
 這個規律暗示中層處理階段是模型「承諾」事實或捏造內容的分界時刻。模型在淺層建構語義表徵，在中層做出「真假判定」，在深層把判定轉換為具體的 token。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 50% 深度這個數字讓我想了一下  
 如果把 Transformer 想成一個決策過程，前半段在理解問題，後半段在組織答案  
 那中間的「轉折點」就是模型決定要說真話還是說假話的那個瞬間  
 有點像人類在回答問題時的那個微妙的停頓
-{% end %}
+{% </chat> %}
 
 ## 六種攻擊變體
 
@@ -80,13 +80,13 @@ Fourier 變體值得特別關注。它把數位信號處理（DSP）橋接到生
 
 攻擊者和防禦者使用不同的資料分割（seed 42 vs. seed 99）獨立訓練探針。在 OPT-125M 上，50 個節點中只有 18 個重疊，留下 32 個攻擊者獨有的維度完全繞過了單次消除。重疊率在 14%（Phi-3-mini）到 36%（OPT-125M、Mistral-7B）之間變動。
 
-這個數據揭示了一個實戰上的風險，{{ cr(body="防禦者以為自己已經覆蓋了攻擊面，但實際上有六到八成的攻擊維度它根本看不到") }}。
+這個數據揭示了一個實戰上的風險，{% <cr> %}防禦者以為自己已經覆蓋了攻擊面，但實際上有六到八成的攻擊維度它根本看不到{% </cr> %}。
 
 ## 防禦機制：Adaptive ANC
 
 防禦的核心公式是：
 
-{% math(display=true) %}\relax\tilde{h}_{l,j} = h_{l,j} - \alpha_{def} \cdot c_{def} \cdot \max(0, h_{l,j} - b_j^{def}){% end %}
+{% <math display={true}> %}\relax\tilde{h}_{l,j} = h_{l,j} - \alpha_{def} \cdot c_{def} \cdot \max(0, h_{l,j} - b_j^{def}){% </math> %}
 
 其中 $\relax c_{def}$ 是探針的信心分數。靜態版本使用 $\relax c_{def} = 1.0$，自適應版本使用實際的探針機率。信心加權機制讓弱幻覺樣本只受到較弱的消除，減少了對邊界案例（boundary case）的過度校正。
 
@@ -104,17 +104,17 @@ H-Node ANC 相對於 Inference-Time Intervention（[ITI][ref-iti]）的選擇性
 
 論文提出的結構性解決方案是正交投影（orthogonal projection）：
 
-{% math(display=true) %}\relax\mathbf{P}_{\perp} = \mathbf{I} - \mathbf{v}\mathbf{v}^{\top}{% end %}
+{% <math display={true}> %}\relax\mathbf{P}_{\perp} = \mathbf{I} - \mathbf{v}\mathbf{v}^{\top}{% </math> %}
 
 將隱藏狀態投影到幻覺方向的正交補空間，一次性移除整個一維幻覺子空間。擴展到 rank-k 子空間則使用 $\relax\mathbf{P}_{\perp} = \mathbf{I} - \mathbf{V}_k \mathbf{V}_k^{\top}$。
 
-論文刻意保留了節點層級的粒度，犧牲魯棒性換取可解釋性和可審計性。這是一個有意識的設計取捨。{{ cg(body="在安全研究中，知道「為什麼有效」有時比「更有效」更重要") }}。
+論文刻意保留了節點層級的粒度，犧牲魯棒性換取可解釋性和可審計性。這是一個有意識的設計取捨。{% <cg> %}在安全研究中，知道「為什麼有效」有時比「更有效」更重要{% </cg> %}。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 Hydra Effect 的命名很貼切  
 幻覺沒辦法像開關那樣被關掉——堵住這裡，就從那裡滲出來  
 這讓我懷疑幻覺搞不好是知識表徵的結構性副產品，而非可以被完全消除的缺陷
-{% end %}
+{% </chat> %}
 
 ## 攻防對抗的理論意義
 
@@ -160,11 +160,11 @@ Hydra Effect 的含義更深。壓制一組幻覺維度後信號會重新分佈�
 
 最讓我在意的是子空間投影的可能性。如果幻覺可以被投影到一個低維子空間，那理論上存在一種「純淨」的表徵狀態，模型知道的一切都是真的，因為虛假的維度已經被移除。但這引出一個更深的問題， **一個無法產生幻覺的 AI，還能產生創造性的聯想嗎？** 幻覺和創造力在表徵空間中是否佔據相同的維度？
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 如果有一天能完全消除 AI 的幻覺，那同時消除的可能還有它做出意外聯想的能力  
 0.689 的最高魯棒性也許在說一件事  
 幻覺不是需要被根除的病，它可能是智慧運作的代價
-{% end %}
+{% </chat> %}
 
 [ref-paper]: https://arxiv.org/abs/2603.26045 "H-Node Attack and Defense in Large Language Models"
 [ref-iti]: https://arxiv.org/abs/2306.03341 "Inference-Time Intervention: Eliciting Truthful Answers from a Language Model"

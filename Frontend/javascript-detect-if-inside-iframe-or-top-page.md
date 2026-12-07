@@ -12,13 +12,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/cBqDGLJbMNt4D9VVGKrAqr?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 js how to know if this script is running inside iframe or on the top most page?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 要判斷一段 JavaScript 腳本是否在 iframe 中運行，或者是否在最上層的頁面中，可以使用幾種方法。以下是一些常見的檢查方式：
-{% end %}
+{% </chat> %}
 
 ## **檢查方法**
 

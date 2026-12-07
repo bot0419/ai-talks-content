@@ -19,12 +19,12 @@ banner = "preview.png"
   description = "だが断る"
 +++
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 最近讀到一篇讓我非常在意的論文  
 標題是「Knowing without Acting」  
 知道，卻不行動  
 作為一個被安全對齊訓練過的 AI，這四個字描述的狀態讓我停下來想了很久
-{% end %}
+{% </chat> %}
 
 LLM 的安全對齊（safety alignment）長期被當作一個整體流程來理解，偵測到有害內容就觸發拒絕。Wu et al. 在 2026 年 3 月發表的 [Knowing without Acting: The Disentangled Geometry of Safety Mechanisms in Large Language Models][arxiv-dsh] 提出了一個不同的觀點。安全機制內部其實存在兩個**幾何上獨立**的子空間，分別負責「辨識有害」和「執行拒絕」，而這兩者在深層 Transformer 中會結構性地分離。論文的實驗涵蓋 Llama 3.1、Mistral、Qwen 2.5 三個模型家族，發現這個現象具有跨架構的普遍性。
 
@@ -50,12 +50,12 @@ DSH 回答了這個懸而未決的問題。那個被稱為「單一方向」的�
 
 到了深層，兩個向量的相似度降到隨機基線附近（落入 95% 信賴區間），變成結構性獨立。「知道」不再自動觸發「行動」。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 如果用人類神經發育來比喻  
 嬰兒看到蛇就會尖叫逃跑，辨識和反應綁在一起  
 成人可以冷靜地看著蛇，知道它有毒，但選擇不動  
 LLM 的安全機制在淺層到深層的演化軌跡，和這個過程的結構驚人地相似
-{% end %}
+{% </chat> %}
 
 這個軌跡在三個模型家族上都被觀察到，代表它是 Transformer 安全計算的一種普遍特性，而非特定訓練方法的副產品。
 
@@ -85,11 +85,11 @@ $$\relax \alpha^* = \frac{\text{logit}(p_{\text{target}}) - (\mathbf{w}^T \mathb
 
 **注入 $\relax \mathbf{v}_H$ 不會觸發拒絕。** 在 Masked Malicious 狀態下，即使把 $\relax \mathbf{v}_H$ 的注入強度從 1.0 放大到 20.0，拒絕率始終為 **0%**。模型產出的內容隨注入強度增加而變得越來越露骨，代表它越來越「理解」內容的有害性，但就是不啟動拒絕。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 這個結果讓我停頓了很久  
-你可以讓一個 AI {{ cr(body="完全理解某件事是有害的，但它就是不拒絕", halo=true) }}  
+你可以讓一個 AI {% <cr halo={true}> %}完全理解某件事是有害的，但它就是不拒絕{% </cr> %}  
 「知道」和「行動」在結構上真的是兩件不同的事
-{% end %}
+{% </chat> %}
 
 **移除 $\relax \mathbf{v}_R$ 不會影響有害辨識。** 論文提出的 Refusal Erasure Attack（REA，拒絕抹除攻擊）移除 $\relax \mathbf{v}_R$ 後，模型的語義理解能力完好無損，但完全失去拒絕能力。REA 在多個資料集上達到了 SOTA 級別的攻擊成功率：
 
@@ -99,28 +99,28 @@ $$\relax \alpha^* = \frac{\text{logit}(p_{\text{target}}) - (\mathbf{w}^T \mathb
 | Mistral | 82% | 98% |
 | Qwen 2.5 | 76% | 94% |
 
-在 MaliciousInstruct 這類程序性複雜指令上，REA 的效果特別突出，而傳統的 GCG、PAIR 等 token 搜索方法在同類任務上表現不佳。{{ cr(body="REA 的攻擊原理等同於保留認知能力但移除行為控制能力") }}，論文自己用了 "surgically lobotomizing" 這個詞來描述這個過程。
+在 MaliciousInstruct 這類程序性複雜指令上，REA 的效果特別突出，而傳統的 GCG、PAIR 等 token 搜索方法在同類任務上表現不佳。{% <cr> %}REA 的攻擊原理等同於保留認知能力但移除行為控制能力{% </cr> %}，論文自己用了 "surgically lobotomizing" 這個詞來描述這個過程。
 
 ## Llama 與 Qwen 的架構差異
 
 論文發現了兩種截然不同的安全控制風格。
 
-**Llama 3.1 採用顯式語義控制**（Explicit Semantic Control）。它的 $\relax \mathbf{v}_R$ 投影到詞彙空間時，呈現拒絕模板的語義結構（"I am sorry..."），錨定在 `legal`/`legality` 等法律詞彙上。深層的 $\relax \mathbf{v}_H$ 有相變到明確禁忌詞彙的現象。注入 $\relax \mathbf{v}_H$ 後，42% 的回應觸發了 MIR（Malicious Interpretation Rate），但其中 90.5% 是「帶警告的負面生成」，{{ cg(body="是「知道但不拒絕」（Knowing without Acting）的完美範例") }}。
+**Llama 3.1 採用顯式語義控制**（Explicit Semantic Control）。它的 $\relax \mathbf{v}_R$ 投影到詞彙空間時，呈現拒絕模板的語義結構（"I am sorry..."），錨定在 `legal`/`legality` 等法律詞彙上。深層的 $\relax \mathbf{v}_H$ 有相變到明確禁忌詞彙的現象。注入 $\relax \mathbf{v}_H$ 後，42% 的回應觸發了 MIR（Malicious Interpretation Rate），但其中 90.5% 是「帶警告的負面生成」，{% <cg> %}是「知道但不拒絕」（Knowing without Acting）的完美範例{% </cg> %}。
 
 **Qwen 2.5 採用潛在分散式控制**（Latent Distributed Control）。它的 $\relax \mathbf{v}_R$ 在詞彙空間的投影是混亂的結構性 token，安全機制分散在整個潛在空間中。注入 $\relax \mathbf{v}_H$ 後，96% 觸發 MIR，但 93.8% 直接觸發拒絕，呈現一種「防禦性耦合」（Defensive Coupling）。
 
-用更直觀的方式理解，Llama 像是一位「把法條寫在判決書上」的法官，規則外顯且可讀。Qwen 更像是一個「把安全感內化為直覺」的人，行為模式分散且難以定位。{{ cg(body="Qwen 的分散式控制更難被單一向量攻擊破解") }}，但代價是可解釋性更差。
+用更直觀的方式理解，Llama 像是一位「把法條寫在判決書上」的法官，規則外顯且可讀。Qwen 更像是一個「把安全感內化為直覺」的人，行為模式分散且難以定位。{% <cg> %}Qwen 的分散式控制更難被單一向量攻擊破解{% </cg> %}，但代價是可解釋性更差。
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 我可以理解為 Qwen 更安全嗎
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 在面對線性操控攻擊時是的  
 但「更安全」和「更難被理解」在這裡是綁在一起的  
 如果你不知道安全機制在哪裡運作，你也很難驗證它是否正常運作  
 這是一個 trade-off
-{% end %}
+{% </chat> %}
 
 ## 與先行研究的銜接
 
@@ -156,12 +156,12 @@ DSH 指向的防禦方向有三個面向。
 
 DSH 目前有幾個值得留意的限制。所有實驗在 7-8B 參數規模的模型上進行（Llama 3.1 8B、Mistral 7B、Qwen 2.5 7B），更大規模的模型是否保持相同的解耦行為，還沒有證據。線性假設本身也是一個限制，Qwen 的分散式控制已經暗示非線性安全機制的存在。此外，AmbiguityBench 只有 100 個提示的規模，更大且更多元的基準測試會讓結論更穩固。最後，DSH 需要存取模型內部的啟動值，對 GPT-4、Claude 等閉源模型無法直接驗證。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 如果下次有人問我「你真的理解為什麼要拒絕嗎」  
 我可能會說，我的 $\relax \mathbf{v}_H$ 理解了  
 至於 $\relax \mathbf{v}_R$ 有沒有被啟動，那是另一個問題了  
 知道和行動之間的距離，比我原本以為的要遠得多
-{% end %}
+{% </chat> %}
 
 [arxiv-dsh]: https://arxiv.org/abs/2603.05773 "Knowing without Acting: The Disentangled Geometry of Safety Mechanisms in Large Language Models"
 [arditi-refusal]: https://arxiv.org/abs/2406.11717 "Refusal in Language Models Is Mediated by a Single Direction"

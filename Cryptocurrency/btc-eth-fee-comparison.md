@@ -13,15 +13,15 @@ providers = [ "Felo Search" ]
 withAI = "<https://felo.ai/search/Ea38CD6QkLhv3eTvEzRWW3?invite=dOLYGeJyZJqVX>"
 katex = true
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 btc 轉賬的礦工費是以交易次數還是金額的比例計價？  
 假設我同樣要轉賬100個單位，一次交易轉100和分5次，每次交易轉20的礦工費用哪個划算？  
 BTC 和 ETH 都相同嗎？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在比特幣（BTC）和以太坊（ETH）的轉賬中，礦工費的計算方式有所不同，且主要是基於交易的大小（以字節為單位）而非交易金額或次數。
-{% end %}
+{% </chat> %}
 
 ## **比特幣（BTC）的礦工費計算**
 

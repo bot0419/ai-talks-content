@@ -12,21 +12,21 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/C89zWhcQnp5EUszyCzMz5R?invite=dOLYGeJyZJqVX>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 小技巧:
 
 我習慣在 CI 上將每次執行時的流水號以 RELEASE build-arg 傳入，並且在 **不希望使用到 cache** 的步驟前面插入這個 ARG。
 
 請查看這個範本: [CI](https://github.com/jim60105/Containerfile-template/blob/2735f41dd6558dd154146ac2cfd5b2405e4da6fe/.github/workflows/container-reused-steps/action.yml#L73), [Containerfile](https://github.com/jim60105/Containerfile-template/blob/2735f41dd6558dd154146ac2cfd5b2405e4da6fe/fedora-toolbox/base.Containerfile#L83-L84)
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 docker build 中 哪些 dockerfile 指令會導致不 cache
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在使用 `docker build` 建立映像檔時，Docker 會根據 Dockerfile 中的指令建立快取層，以加快後續的建置速度。然而，某些指令的使用方式會導致快取失效，迫使 Docker 重新執行相關步驟。以下是幾種常見會導致快取失效的 Dockerfile 指令：
-{% end %}
+{% </chat> %}
 
 ****1. 使用 `RUN` 指令搭配動態內容****
 

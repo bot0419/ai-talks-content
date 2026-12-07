@@ -12,13 +12,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/muPY9QHhmRTeDXsWo6ZUTU?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 site:<https://www.docker.com/blog/build-to-prod-mcp-servers-with-docker/> 整理並說明這篇文章的內容。我理解 docker 也理解 MCP，我想知道 docker MCP Gateway 有什麼創新的地方。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 根據搜尋結果，我將詳細分析相關問題。
-{% end %}
+{% </chat> %}
 
 Docker 的文章「Build to Prod: MCP Servers with Docker」（或其主旨相似的文章「How to build and deliver an MCP server for production」）倡導一種簡化的方法，即讓 Docker 本身作為單一的 MCP 伺服器，充當通往一系列動態容器化工具的閘道[^3][^39][^64]。這種架構簡化了 AI 代理與外部系統的互動。Docker MCP Gateway 的創新之處主要體現在其透過 Docker MCP Toolkit 實現的與 Docker 生態系統的深度整合，提供了增強的安全性、簡化的工具發現與管理機制，並為 AI 代理使用容器化功能提供了一個統一的存取點[^29][^58]。
 

@@ -13,13 +13,13 @@ providers = [ "Felo Search", "Claude" ]
 withAI = "<https://felo.ai/search/TMqEDuVTNAudpeT9uUj6pL?invite=dOLYGeJyZJqVX>"
 featured = true
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 我注意到 Youtube 在其它網站上的預覧使用它自有的播放器。請告訴我它們使用的技術是什麼，我身為一個網頁工程師，是否也能實作我自己的預覧播放器? 我的終極目標是在其它的 app (例如 Discord) 內實現呈現我自己實作的特別的影音預覧播放器。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 本報告深度解析了在第三方應用程式（特別是 Discord）中嵌入客製化影音播放器的技術可行性。研究發現，雖然 YouTube 利用 `<iframe>` 技術和強大的 IFrame Player API，讓開發者能在自有網站上實現高度客製化的影片嵌入體驗，但要將一個完全自訂的播放器介面嵌入到如 Discord 這類的封閉平台中，**基本上是不可行的。**
-{% end %}
+{% </chat> %}
 
 主要原因在於 Discord 出於安全考量，不支援渲染來自任意網站的 `<iframe>` 或執行外部 JavaScript 程式碼。Discord 的影片嵌入機制嚴格依賴 Open Graph (OG) 協定，並要求 `og:video` 標籤必須直接指向一個可公開存取的影片檔案（如 MP4、WebM）。當偵測到有效的影片連結時，Discord 會使用其內建的原生播放器來播放內容，而非載入來源網站的播放器。
 
@@ -240,13 +240,13 @@ Discord 的安全模型不允許嵌入任意的 `<iframe>` 或外部腳本，其
 [^93]: [Using Webhooks and Embeds](https://discord.com/safety/using-webhooks-and-embeds)
 [^94]: [facebook opengraph - How to embed videos in Discord - Stack Overflow](https://stackoverflow.com/questions/74394473/how-to-embed-videos-in-discord)
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 解釋更多有關於 oEmbed 的背景和實作範例
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="claude") %}
+{% <chat speaker="claude"> %}
 oEmbed 是一個在 2008 年推出的開放標準，由 Cal Henderson（Flickr）和 Mike Malone（SimpleGeo）共同設計。它解決了一個核心問題：如何讓網站能夠安全且標準化地嵌入來自其他平台的豐富媒體內容。
-{% end %}
+{% </chat> %}
 
 ## oEmbed 背景
 

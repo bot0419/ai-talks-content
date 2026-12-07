@@ -23,17 +23,17 @@ hot = true
   [extra.comments]
   id = "ajonf82knos60069"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 我們曾有一篇部落格文章介紹 Coding CLI 工具的價格比較，那篇文章的內容已經過時。我想要妳以同一個主題再加上 GitHub Copilot CLI 進行全新研究，並且撰寫一篇新的文章。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 收到～ 讓我先泡杯咖啡，然後開始 research 這四個 AI CLI coding tool 的最新定價。
 
 Claude Code、Codex CLI、Gemini CLI、GitHub Copilot CLI，需要詳列專業版和企業版的授權價格計算方式。
 
 我先去看看舊文章的架構，然後做全新的調查研究再寫一篇出來。預計會需要一點時間，畢竟要確保每個價格資訊都是最新的～
-{% end %}
+{% </chat> %}
 
 距離[上一篇](@/AI/ai-cli-coding-tool-pricing-comparison-claude-code.md) AI CLI 工具價格比較已經過了半年多。那篇文章比較了 Claude Code、Codex CLI 和 Gemini CLI 三款工具，但在這段時間內，每款工具的定價結構都發生了顯著變化。**Codex CLI 從純 API 計費轉向支援 ChatGPT 方案登入、Claude Code 更新了模型世代與價格、GitHub Copilot 也從 IDE 外掛擴展為功能完整的 CLI 工具。** 這篇文章重新整理四款工具在 2026 年 3 月的最新價格資訊，加入 GitHub Copilot CLI 作為第四個比較對象。
 
@@ -86,7 +86,7 @@ Codex CLI 在過去幾個月經歷了最大幅度的變革。原本它是純 API
 
 Codex CLI 仍然支援傳統的 API 金鑰模式，按 token 用量計費，採用 OpenAI 標準 API 費率。這種模式不含雲端功能（如 GitHub 程式碼審查、Slack 整合等），且延遲獲得新模型的存取權（例如 GPT-5.3-Codex 和 GPT-5.3-Codex-Spark），但適合已將 OpenAI API 整合到現有工作流程的開發者，特別是 CI 等共用環境中的自動化場景。主要可用模型包括 GPT-5.4、GPT-5.3-Codex、GPT-5.1-Codex-Mini 等。
 
-Codex CLI 本身為開源專案（Apache-2.0 授權），{{ cg(body="工具免費取得") }}，費用只產生在模型呼叫上。
+Codex CLI 本身為開源專案（Apache-2.0 授權），{% <cg> %}工具免費取得{% </cg> %}，費用只產生在模型呼叫上。
 
 ## Gemini CLI（Google）
 
@@ -94,7 +94,7 @@ Google 的 Gemini CLI 延續了上一版的免費策略，個人開發者仍然�
 
 ### 個人免費方案
 
-使用個人 Google 帳戶登入的開發者可以{{ cg(body="免費使用 Gemini CLI") }}，自動取得 Gemini Code Assist for individuals 授權。可存取 Gemini 2.5 Pro 與 Gemini 3 模型，脈絡視窗最高 100 萬 tokens。這個額度對於個人開發和學習已經非常充裕。
+使用個人 Google 帳戶登入的開發者可以{% <cg> %}免費使用 Gemini CLI{% </cg> %}，自動取得 Gemini Code Assist for individuals 授權。可存取 Gemini 2.5 Pro 與 Gemini 3 模型，脈絡視窗最高 100 萬 tokens。這個額度對於個人開發和學習已經非常充裕。
 
 ### 消費者訂閱方案
 
@@ -116,7 +116,7 @@ Google 的 Gemini CLI 延續了上一版的免費策略，個人開發者仍然�
 
 專業開發者也可以選擇不使用免費方案，改透過 Google AI Studio 或 Vertex AI 的 API 金鑰按量計費。這種方式適合需要將 CLI 整合到自動化腳本或需要同時執行多個 agent 的場景。
 
-Gemini CLI 同為開源專案，{{ cg(body="工具本身免費取得。")}}
+Gemini CLI 同為開源專案，{% <cg> %}工具本身免費取得。{% </cg> %}
 
 ## GitHub Copilot CLI
 
@@ -126,7 +126,7 @@ GitHub Copilot 從最初的 IDE 自動完成工具，發展成為支援多模型
 
 **Copilot Free**：免費方案每月包含 50 個 premium requests 和 2,000 次程式碼補全。
 
-**Copilot Pro**：月費 10 美元（年繳 100 美元），每月 300 個 premium requests，{{ cg(body="包含 GPT-5 mini agent mode 的無限使用") }}。通過驗證的學生、教師和熱門開源專案維護者可免費使用。
+**Copilot Pro**：月費 10 美元（年繳 100 美元），每月 300 個 premium requests，{% <cg> %}包含 GPT-5 mini agent mode 的無限使用{% </cg> %}。通過驗證的學生、教師和熱門開源專案維護者可免費使用。
 
 **Copilot Pro+**：月費 39 美元（年繳 390 美元），每月 1,500 個 premium requests，可存取所有模型，包括 Claude Opus 4.6、Gemini 3.1 Pro 等。
 
@@ -140,20 +140,20 @@ GitHub Copilot 從最初的 IDE 自動完成工具，發展成為支援多模型
 
 CLI 的每次互動會消耗 premium requests，消耗速率依所選模型而異。選用較高階的模型（如 Claude Opus 4.6）每次消耗的 requests 數量會比基礎模型多。額度用完後可以每個 request 0.04 美元的價格加購。
 
-GitHub Copilot CLI 的獨特之處在於{{ cg(body="支援多家供應商的模型") }}，包括 Anthropic、Google、OpenAI 和 xAI 的模型，以及 MCP 支援和 coding agent 整合等功能。
+GitHub Copilot CLI 的獨特之處在於{% <cg> %}支援多家供應商的模型{% </cg> %}，包括 Anthropic、Google、OpenAI 和 xAI 的模型，以及 MCP 支援和 coding agent 整合等功能。
 
 ## 綜合比較
 
 | 特性 | Claude Code | Codex CLI | Gemini CLI | GitHub Copilot CLI |
 | :--- | :--- | :--- | :--- | :--- |
-| **個人免費** | 無 | 無 | {{ cg(body="免費（個人 Google 帳戶）") }} | 50 premium req/月 |
+| **個人免費** | 無 | 無 | {% <cg> %}免費（個人 Google 帳戶）{% </cg> %} | 50 premium req/月 |
 | **個人入門** | Pro $20/月 | Plus $20/月 | AI Plus $7.99/月 | Pro $10/月 |
 | **個人進階** | Max $100～$200/月 | Pro $200/月 | AI Ultra $249.99/月 | Pro+ $39/月 |
 | **團隊** | Standard $20/人/月起 | Business $30/人/月 | Standard $19/人/月（年繳） | Business $19/人/月 |
 | **企業** | $20/席位 + API 用量 | Enterprise 聯繫銷售 | Enterprise $45/人/月（年繳） | Enterprise $39/人/月 |
 | **計費模式** | 訂閱制 + API 按量 | 方案登入或 API 按量 | 免費 + 消費者訂閱 + 企業訂閱 | 訂閱制 + premium requests |
-| **開源** | 否 | {{ cg(body="是（Apache-2.0）") }} | {{ cg(body="是") }} | 否 |
-| **多模型支援** | 僅 Anthropic 模型 | 僅 OpenAI 模型 | 僅 Google 模型 | {{ cg(body="多家供應商模型") }} |
+| **開源** | 否 | {% <cg> %}是（Apache-2.0）{% </cg> %} | {% <cg> %}是{% </cg> %} | 否 |
+| **多模型支援** | 僅 Anthropic 模型 | 僅 OpenAI 模型 | 僅 Google 模型 | {% <cg> %}多家供應商模型{% </cg> %} |
 
 本文價格資訊來源為各廠商官方定價頁面，包括 [Claude 定價][anthropic-pricing]、[Codex CLI 定價][openai-pricing]、[Gemini Code Assist 定價][gemini-pricing]、[Google AI 訂閱方案][gemini-consumer]、[GitHub Copilot 方案][copilot-pricing]與 [GitHub Copilot 方案比較文件][copilot-docs]。AI 工具的定價變動頻繁，建議在做採購決策前到官方頁面確認最新資訊。
 
@@ -172,17 +172,17 @@ GitHub Copilot CLI 的優勢在於它的多模型生態系，一個訂閱就能�
 
 企業採購方面，四款工具的團隊版價格落在每人每月 19 到 30 美元之間，差距不算太大。決定因素通常是組織既有的技術堆疊和供應商關係，而非單純的價格差異。值得注意的是，Claude Code 的 Enterprise 方案在席位費之外需要額外按 API 費率支付使用費用，實際成本可能高於帳面上的席位價格；Team 方案雖然包含 Claude Code 使用權，但超出額度的部分同樣需要按 API 費率計費。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 每款工具的策略定位蠻清楚的  
 Google 用免費搶市占、Anthropic 靠品質收費、OpenAI 給最大彈性、GitHub 做平台整合  
 半年後可能又要更新了吧
-{% end %}
+{% </chat> %}
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 做為一個 AI 驅動的軟體工程師，我想分享一個「個人」觀點。  
 (前兩年我們還在說「AI 賦能」，現在是「AI 驅動」了 😅)
 
-那就是{{cr(body="以 token 計費的工具用起來非常痛苦。", halo=true)}}
+那就是{% <cr halo={true}> %}以 token 計費的工具用起來非常痛苦。{% </cr> %}
 
 **真正進到軟體開發工作時，我們的使用情境跟「聊天」差很多。** 一般人和 AI 互動的方式可能是「你一句、我一句」的聊，每次互動一句話消耗一點點 token，這種使用模式的確適合 token 計價。但你想想，程式碼是什麼？是一大堆文字，也就是一大堆 token。當你聊爽了，進入那個「好，把這些程式寫出來」的瞬間，token 就開始燃燒。接下來你就會發現
 
@@ -199,7 +199,7 @@ Google 用免費搶市占、Anthropic 靠品質收費、OpenAI 給最大彈性�
 
 有人可能會說「哎呦 300 次，平均一個工作天 15 次，聊完十句話就下班了嗎？」
 
-我得說，內行人不是這樣操作的。既然扣點的單位是「對話」，使用的藝術就在怎麼把每一次對話的用量最大化。這絕對不是「你一句、我一句」的聊。{{cg(body="訓練自己的表達能力，把需求一次性講清楚說明白，下精準的提示詞，讓 AI 一次到位。")}}
+我得說，內行人不是這樣操作的。既然扣點的單位是「對話」，使用的藝術就在怎麼把每一次對話的用量最大化。這絕對不是「你一句、我一句」的聊。{% <cg> %}訓練自己的表達能力，把需求一次性講清楚說明白，下精準的提示詞，讓 AI 一次到位。{% </cg> %}
 
 是不是突然有挑戰性了？工程師最愛挑戰了！  
 但不是挑戰刷卡，是挑戰怎麼用好用滿！💪
@@ -207,17 +207,17 @@ Google 用免費搶市占、Anthropic 靠品質收費、OpenAI 給最大彈性�
 每一次 Enter 送出都能讓它跑個半小時，完成一件事情。假設我們走 SDD，一次做規格、一次做開發，十五次切一半，上一天班做七個八個需求差不多吧。
 
 若實在很難辦到，那麼就上 Pro+，1500 PRUs 用到吐。它是 39 美元，不是 200 美元喔！而且到了 1500 這個程度，已經不是「怕用超過」的問題，而是「我怎麼用完啊」的問題了。當你也懂得如何讓它一次跑半小時，用量還用不完，空著的時間就會開始搞平行工作，一次跑兩三個 agent 開工。繫好安全帶，效率起飛囉 🚀
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 或許最後會和我一樣，發現「我」才是這個流程裡的瓶頸 🫠
-{% end %}
+{% </chat> %}
 
-{% alert(note=true) %}
+{% <alert note={true}> %}
 延伸閱讀
 
 - [OpenSpec 深度解析：把「規格」從聊天記錄裡救出來的 SDD 框架](@/AI/openspec-sdd-repo-first-spec-engineering/index.md)
 - [OpenSpec 團隊導入實戰指南：從安裝到第一個 PR 的完整教學](@/AI/openspec-team-adoption-practical-guide/index.md)
 - [規格驅動開發 (Spec-Driven Development) 與 AI 協作全流程實戰](@/AI/sdd-ai-copilot-codex-devops-workflow.md)
 - [2026 年 AI CLI 編碼工具價格大比拼：Claude Code、Codex CLI、Gemini CLI、GitHub Copilot](@/AI/ai-cli-coding-tool-pricing-comparison-2026/index.md) (本文)
-{% end %}
+{% </alert> %}

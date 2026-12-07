@@ -12,21 +12,21 @@ providers = [ "ChatGPT" ]
 [extra]
 withAI = "<https://chatgpt.com/share/688f74e6-fde8-8005-a6f3-69b7355c2462>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 我買過不少網域，不過每次都是直接買十年，到現在都還沒遇過需要續費的情況。  
 雖然大學時期購買的第一個網域早就到期了，但當時是選擇不續約，所以至今還沒研究過續費期限是怎麼計算。🤔
 
 順帶一提，網域永遠都是首購打折原價續費：**首購時是他求你當客戶；續約時就換你求他了。**  
 老手都是一次買十年，一年一年續約是最盤的買法。
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 如果我在 namecheap 註冊了一個域名 a.com ，我一次註冊 10 年，2024 年至 2034 年，我在 2028 年時將域名轉移至 cloudflare ，我仍可以使用直到 2034 年嗎? 我下一次的續費是在 2034 年之後嗎?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="chatgpt") %}
+{% <chat speaker="chatgpt"> %}
 在 2024 年至 2034 年期間，你透過 Namecheap 已繳交了這 10 年的域名註冊費。到了 2028 年轉移到 Cloudflare，根據 ICANN 規定以及 Cloudflare 與 Namecheap 的慣例：
-{% end %}
+{% </chat> %}
 
 ### 🧾 轉移時效與有效期計算
 

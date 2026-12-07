@@ -12,13 +12,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/2P6JgxicTWuf4U8hQyigB6?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 BEP20 和 ERC20 的礦工費，以 USD 為單位來看的話，平均來說誰的礦工費較便宜?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 BEP20 和 ERC20 是兩種不同的代幣標準，分別運行於幣安智能鏈（Binance Smart Chain, BSC）和以太坊（Ethereum）區塊鏈上。這兩者在交易時的礦工費（Gas Fee）有顯著差異，以下是詳細比較：
-{% end %}
+{% </chat> %}
 
 ## **BEP20 和 ERC20 礦工費比較**
 
@@ -46,9 +46,9 @@ BEP20 和 ERC20 是兩種不同的代幣標準，分別運行於幣安智能鏈�
 
 平均來說，**BEP20 的礦工費明顯低於 ERC20**。如果您希望節省交易成本，BEP20 是更具成本效益的選擇。然而，ERC20 在安全性和去中心化方面具有更高的優勢，因此選擇哪個標準應根據您的需求來決定。
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 後來個人常用更便宜的 Polygon 鏈💰
-{% end %}
+{% </alert> %}
 
 [^4]: [USDT 转账手续费：2025 年 5 月发送 USDT 需要多少费用？](https://cryptomus.com/zh/blog/usdt-transfer-fee-how-much-does-it-cost-to-send-usdt)
 [^15]: [Should we use BEP20 or ERC20? An average transaction using | Aman Sai on Binance Square](https://www.binance.com/en/square/post/81683)

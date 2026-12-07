@@ -12,13 +12,13 @@ providers = [ "Claude" ]
 [extra]
 withAI = "<https://claude.ai/share/55718b5b-22de-4d58-96a3-f4718c9bea4a>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 python how to know we are running in the linux container env at the runtime?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="claude") %}
+{% <chat speaker="claude"> %}
 在 Python 中，有幾種方法可以在運行時檢測是否在 Linux 容器環境中執行：
-{% end %}
+{% </chat> %}
 
 ## 1. 檢查 cgroup 資訊
 
@@ -151,6 +151,6 @@ is_container = os.path.exists('/proc/1/cgroup') and 'docker' in open('/proc/1/cg
 
 這些方法可以幫助你在運行時準確判斷 Python 應用程式是否在容器環境中執行，並據此調整應用程式的行為。
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 這段綜合檢測函數我使用在 [jim60105/standalone-civitai-shortcut](https://github.com/jim60105/standalone-civitai-shortcut/blob/0edadd4a9d976afb53dec3663d298f1820441038/scripts/civitai_manager_libs/util.py#L214-L250) 中，用來隱藏 Gradio UI 上一些在容器環境不能使用的按鈕。
-{% end %}
+{% </alert> %}

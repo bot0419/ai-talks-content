@@ -12,19 +12,19 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/H7DfSyVZNTYwxogxpF2M2H?invite=dOLYGeJyZJqVX>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 三月員工旅遊去菲律賓，看到好多大輪徑速可達產生的疑問。
 
 確實，他們路有夠爛。🙃
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 為什麼東南亞國家流行大輪徑的速可達
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 根據搜尋結果，我將詳細分析相關問題。
-{% end %}
+{% </chat> %}
 
 ## 東南亞大輪徑速可達普及成因分析
 
@@ -56,13 +56,13 @@ withAI = "<https://felo.ai/search/H7DfSyVZNTYwxogxpF2M2H?invite=dOLYGeJyZJqVX>"
 
 東南亞大輪徑速可達的流行，是地理限制、機械工程、經濟需求三方交互作用的結果。其設計本質上為「環境適應型產物」，而非單純追求性能或潮流，反映出區域交通文化與實用主義的高度結合。
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 那麼為什麼台灣不流行大輪徑速可達？小輪徑有什麼優點嗎？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 根據搜尋結果，我將詳細分析相關問題。
-{% end %}
+{% </chat> %}
 
 ## 台灣速克達偏好小輪徑的結構性因素分析
 

@@ -12,13 +12,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/X5cWxpDmqkzmok7H92uzJ9?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 linux sh how to echo with error
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在 Linux 的 Shell 中，若要將訊息輸出到標準錯誤（stderr），可以使用 `echo` 命令並將其輸出重定向到錯誤流。這可以通過以下方式實現：
-{% end %}
+{% </chat> %}
 
 ```bash
 echo "這是一個錯誤訊息" >&2

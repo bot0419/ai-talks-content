@@ -12,13 +12,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/eixgEFxP8UP8qVwAstF7Ai?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 我使用 Fedora 系統，和其它使用 Windows 的開源社群的人一起寫專案。我沒有辦法規範其它的人，我們的 git repo 中有 CRLF 也有 LF。我希望我在 git checkout 時全部轉換為 LF，並且在我 git commit 時按照現有的狀況(或者轉為 LF 加入)。我要如何設定我的 git config 設定?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 本報告旨在提供在 Fedora (Linux) 系統上設定 Git 的詳細指南，以確保在與使用 Windows 的開發者協作時，處理混雜 CRLF 與 LF 換行符的儲存庫（repository）能夠滿足特定需求：於 `git checkout` 時將所有文字檔案轉換為 LF 換行符，並在 `git commit` 時，將工作目錄中的 LF 換行符提交至儲存庫，或確保儲存庫中的檔案最終為 LF 換行符。核心解決方案是透過專案根目錄下的 `.gitattributes` 檔案來強制執行換行符規則，輔以適當的本地 Git 全域設定。
-{% end %}
+{% </chat> %}
 
 ## 換行符問題背景
 
@@ -117,7 +117,7 @@ git commit -m "正規化所有檔案的換行符"
 
 透過在專案根目錄配置 `.gitattributes` 文件，設定 `* text=auto eol=lf`，可以強制 Git 在 `checkout` 時將所有文字檔轉換為 LF，並在 `commit` 時將文字檔以 LF 格式儲存於儲存庫中。同時，建議將 Fedora 使用者的本地全域 Git 設定 `core.autocrlf` 為 `input`，並將 `core.safecrlf` 設為 `true`，以提供額外的保障。最後，務必執行 `git add --renormalize .` 來更新現有儲存庫，使新設定生效。這種方法不需要規範 Windows 使用者的設定，即可在 Fedora 環境下達到預期的換行符處理效果。
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 我最後使用
 
 ```toml
@@ -126,7 +126,7 @@ git commit -m "正規化所有檔案的換行符"
     safecrlf = warn
 ```
 
-{% end %}
+{% </alert> %}
 
 [^1]: [在git中自动把CRLF转换到LF的方法原创 - CSDN博客](https://blog.csdn.net/star19830909/article/details/136431031)
 [^2]: [git换行符导致的提交整个文件的解决方案 - CSDN博客](https://blog.csdn.net/gooooooal/article/details/78963502)

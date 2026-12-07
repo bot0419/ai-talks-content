@@ -13,22 +13,22 @@ providers = [ "Felo Search" ]
 withAI = "<https://felo.ai/search/ajoH65hjJRax5TYkp4AASg?invite=dOLYGeJyZJqVX>"
 hot = true
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 TL;DR: 把這條加到你的 AdGuard 過濾器條件
 
 ```
 @@||challenges.cloudflare.com^$important
 ```
 
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 adguard cause [Cloudflare Turnstile] Error: 600010.
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 600010 屬於 Turnstile 的「客戶端錯誤」，代表使用者未能完成或觸發驗證流程，通常因為驗證腳本或 Cookie 被攔截，導致挑戰無法正常執行。
-{% end %}
+{% </chat> %}
 
 ## **AdGuard 如何導致此錯誤？**
 

@@ -12,13 +12,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/gvvxSNuWpgVZpZuVGGjMoU?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 在慣例中， debug message 會輸出在 stderr 中嗎?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在慣例中，調試信息（debug messages）通常會輸出到標準錯誤流（stderr）中，而不是標準輸出流（stdout）。這種做法的主要原因是將調試信息與正常的程序輸出分開，以便於用戶能夠更清晰地識別和處理錯誤或診斷信息。
-{% end %}
+{% </chat> %}
 
 **為什麼使用stderr而不是stdout？**
 

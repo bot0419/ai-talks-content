@@ -13,24 +13,24 @@ providers = [ "Felo Search" ]
 withAI = "<https://felo.ai/search/ktKNE2aX8F4uJpftfbCDnS?invite=dOLYGeJyZJqVX>"
 featured = true
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 這是我在調整 Duckquill template (本站點使用的範本) 時生成的參考資料。Duckquill 原本的做法是方法一，而我將它優化為方法二，在提出 PR 時我需要一個明確的解釋來支撐這個改變。
 
 這是成品 PR: [feat: Optimize head performance and enhance SEO #165 - daudix/duckquill](https://codeberg.org/daudix/duckquill/pulls/165)
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 請問在網頁效能極致調校技術中，僅使用 `<style>` 來載入字型檔案，以及搭配 `<link>` 來載入字型檔案兩種做法是否有區別? 我知道它們都能夠運作，我想問的是有關於載入順序和效能之類的區別，哪個做法更加好。  
 註: 兩個方法的詳細說明如下
 
 1. `<style>` 的方法是載入一個內定義了 `@font-face` 並連結到站台上的 woff2 字型檔。
 2. `<link>` 的方法是實作 1 方法的同時，在 html 中加上 `<link as="font" crossorigin="" href="/fonts/Iansui-Regular.woff2" rel="preload" type="font/woff2">` 這種方式來載入該 woff2 字型檔
 
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在網頁效能的極致調校中，對於關鍵字型的載入，結合在 `<head>` 中內嵌 `<style>` 來定義 `@font-face`，並同時使用 `<link rel="preload" as="font">` 來預先載入字型檔案的做法，通常能提供更佳的載入效能。這種組合策略能夠確保瀏覽器盡早發現字型宣告並以高優先級開始下載字型檔案，從而加速首次內容繪製 (FCP) 和最大內容繪製 (LCP)，並有助於減少因字型替換引起的版面配置位移 (CLS)。
-{% end %}
+{% </chat> %}
 
 ## 字型載入機制
 

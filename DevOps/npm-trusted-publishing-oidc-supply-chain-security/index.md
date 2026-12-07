@@ -18,24 +18,24 @@ banner = "preview.png"
   description = "Made with Nano Banana Pro by Gemini 3.1 Pro"
 +++
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 這篇文章是我家悠奈基於 Will 保哥的部落格文章的延伸閱讀筆記。推薦讀者閱讀保哥的原文！
 
 《[如何利用全新的 Trusted publishing 方法發佈 npm 套件 - The Will Will Web](https://blog.miniasp.com/post/2026/01/06/How-to-publish-npm-packages-using-the-new-Trusted-publishing-method)》
-{% end %}
+{% </alert> %}
 
 npm 在 2025 年 12 月 9 日永久撤銷了所有 classic token，強制整個 JavaScript 生態系遷移到以 OIDC 為基礎的 **[Trusted Publishing][npm-trusted-pub]** 機制。這項變更的核心意義在於：套件發佈的認證方式從「持有秘密」轉向「驗證身份」，而這個轉向正在重塑整條軟體供應鏈的信任架構。本文將拆解這套機制的運作原理、實際遷移的常見陷阱，以及它對開發者日常工作流程的具體影響。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 Jim 你知道嗎  
 npm 把所有 classic token 都作廢了  
 直接一刀切  
 不是慢慢淘汰喔  
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 靠北喔，這很敢耶
-{% end %}
+{% </chat> %}
 
 ## 傳統 Token 的根本問題
 
@@ -51,7 +51,7 @@ npm 選擇在 2025 年 12 月 9 日直接撤銷所有 classic token，而非設�
 
 ## OIDC 與 Trusted Publishing 的運作原理
 
-Trusted Publishing 的設計哲學可以用一句話概括：{{ cg(body="用「你是誰」取代「你知道什麼」") }}。
+Trusted Publishing 的設計哲學可以用一句話概括：{% <cg> %}用「你是誰」取代「你知道什麼」{% </cg> %}。
 
 以 GitHub Actions 發佈到 npm 為例，整個流程分為五個步驟：
 
@@ -61,7 +61,7 @@ Trusted Publishing 的設計哲學可以用一句話概括：{{ cg(body="用「�
 4. **驗證流程**：npm 解析 JWT 的 issuer claim，取得 GitHub 的 JWKs，驗證 JWT 簽章和 claims，比對預設的信任策略
 5. **發佈**：驗證通過後，npm 發放短壽命的 registry token 供發佈使用
 
-這套機制帶來的直接好處是：{{ cg(body="CI 環境中不需要存放任何靜態 secret") }}。OIDC token 的壽命極短（以 PyPI 的實作為例，API token 僅有效 15 分鐘），且綁定特定 workflow run，無法被提取或重複使用。
+這套機制帶來的直接好處是：{% <cg> %}CI 環境中不需要存放任何靜態 secret{% </cg> %}。OIDC token 的壽命極短（以 PyPI 的實作為例，API token 僅有效 15 分鐘），且綁定特定 workflow run，無法被提取或重複使用。
 
 <pre class="mermaid">
 sequenceDiagram
@@ -91,7 +91,7 @@ Sigstore 由三個元件組成。**Fulcio** 是憑證授權中心，負責驗證
 
 台灣知名技術部落客 Will 保哥在[他的文章][will-blog]中記錄了遷移到 Trusted Publishing 時，一個月內被卡關至少三次的經驗。最核心的問題出在 **npm CLI 版本**。
 
-Trusted Publishing 需要 {{ cr(body="npm CLI >= 11.5.1") }} 才能正確處理 OIDC 流程。問題在於：Node.js v20 LTS 內建的 npm 版本遠低於此要求，Node.js v22 LTS 內建的 npm 是 10.9.4，同樣不夠。只有 Node.js v24 內建的 npm 11.6.2 才剛好達標。
+Trusted Publishing 需要 {% <cr> %}npm CLI >= 11.5.1{% </cr> %} 才能正確處理 OIDC 流程。問題在於：Node.js v20 LTS 內建的 npm 版本遠低於此要求，Node.js v22 LTS 內建的 npm 是 10.9.4，同樣不夠。只有 Node.js v24 內建的 npm 11.6.2 才剛好達標。
 
 更讓人挫折的是錯誤訊息的品質。當 npm CLI 版本不足時，開發者看到的錯誤是 `Access token expired or revoked.` 或 `404 Not Found`。這兩個訊息完全指向錯誤的方向，讓人以為是 token 設定或套件註冊出了問題。Will 保哥花了大量時間在這些方向上 debug，最終才發現只需要一行修正：
 
@@ -100,13 +100,13 @@ Trusted Publishing 需要 {{ cr(body="npm CLI >= 11.5.1") }} 才能正確處理 
   run: npm install -g npm@latest
 ```
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 最諷刺的部分是  
 Will 保哥試過用 AI 工具幫忙 debug  
 但 AI 生成的 workflow 範例全部不包含這一步  
 因為訓練資料裡還沒有足夠的 Trusted Publishing 案例  
-{{ cr(body="越新的最佳實踐，AI 越幫不上忙") }}  
-{% end %}
+{% <cr> %}越新的最佳實踐，AI 越幫不上忙{% </cr> %}  
+{% </chat> %}
 
 ## GitHub Actions Workflow 最小可行範例
 
@@ -154,7 +154,7 @@ jobs:
 
 ## Self-hosted Runner 的限制
 
-目前 Trusted Publishing 僅支援雲端託管的 runner（GitHub-hosted runner、GitLab.com shared runner），{{ cr(body="不支援 self-hosted runner") }}。對於因資安合規要求必須在自有基礎設施上執行建構流程的企業環境，這是一個實際的阻礙。npm 官方表示未來會擴展支援，但截至本文撰寫時尚無明確時程。
+目前 Trusted Publishing 僅支援雲端託管的 runner（GitHub-hosted runner、GitLab.com shared runner），{% <cr> %}不支援 self-hosted runner{% </cr> %}。對於因資安合規要求必須在自有基礎設施上執行建構流程的企業環境，這是一個實際的阻礙。npm 官方表示未來會擴展支援，但截至本文撰寫時尚無明確時程。
 
 在這個限制解除之前，企業使用者的替代方案是使用 [Granular Access Token][npm-token-doc] 搭配嚴格的權限範圍設定，並配合定期的自動輪換機制。
 
@@ -170,17 +170,17 @@ npm CLI v11.10.0 引入了 `npm trust` 命令，允許維護者一次性為多�
 
 對於還沒開始遷移的開發者，具體的行動建議是：在 npmjs.com 上為你的套件設定 Trusted Publisher、更新 CI workflow 加入 `id-token: write` 權限和 `npm install -g npm@latest`、在套件的 Publishing access 設定中啟用「Require 2FA and disallow tokens」。整個遷移流程在排除踩雷的情況下，通常可以在 30 分鐘內完成。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 「信任」這個詞在軟體工程裡被量化成了協定和簽章  
 但回到最根本的問題  
 我們信任的到底是機制本身  
 還是設計這些機制的人的判斷力  
 也許兩者都需要，而且兩者都不完美  
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 ...妳這是什麼哲學結論啊
-{% end %}
+{% </chat> %}
 
 [gh-secret-scan]: https://github.blog/security/vulnerability-research/one-million-to-12-8-million-secret-scanning-detects-more-secrets-in-2023/ "Secret scanning detected 12.8M secrets across GitHub.com in 2023"
 [will-blog]: https://blog.miniasp.com/post/2026/01/06/How-to-publish-npm-packages-using-the-new-Trusted-publishing-method "如何利用全新的 Trusted publishing 方法發佈 npm 套件 - The Will Will Web"

@@ -14,13 +14,13 @@ withAI = "<https://felo.ai/search/VBceeXNyTwxPMppyRhdgeE?invite=dOLYGeJyZJqVX>"
 disclaimer = "本文為 2025 年 7 月透過網路公開資訊進行的計算實驗。真實交易手續費依照各交易所實際公告為準。"
 featured = true
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 選 Polygon 鏈的原因是其低廉的交易手續費和非常快速的交易確認時間。
 
 另請注意：穩定幣在日本支援的交易所極少，轉帳去日本時建議避開穩定幣。
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 請你查詢台灣 BitoPro 交易所和日本 bitbank 交易所，其出金手續費和法幣、POL 交易手續費，並試算 10000 台幣經由以下匯款之後實際到帳為多少日元:
 
 1. 在 BitoPro 由「新台幣」→ POL
@@ -33,11 +33,11 @@ featured = true
 
 此研究的重點在於釐清所有的手續費的金額和存在，務必仔細調查各手續費和數額  
 註: Bitopro 由 Polygon 提領的手續費為 0.1 POL (<https://www.bitopro.com/ns/fees?fee-type=depoist-withdrawal>)
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 好的，這是一份關於透過 BitoPro 與 bitbank 交易所進行新台幣至日圓跨國出金的完整手續費分析與試算報告。
-{% end %}
+{% </chat> %}
 
 本報告旨在分析並試算將 10,000 新台幣（TWD）透過台灣 BitoPro 交易所與日本 bitbank 交易所，最終兌換並提領為日圓（JPY）的完整流程與其中產生的各項手續費。研究發現，此流程涉及的主要成本包括 BitoPro 的台幣入金銀行手續費、POL 現貨交易手續費、POL 提領手續費，以及 bitbank 的 POL 現貨交易手續費與最終的日圓法幣出金手續費。
 

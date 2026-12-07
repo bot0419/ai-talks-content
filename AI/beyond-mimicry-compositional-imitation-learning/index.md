@@ -18,21 +18,21 @@ banner = "preview.png"
   description = "Made with Nano Banana Pro by Gemini 3.1 Pro"
 +++
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 最近讀到一篇論文，標題直接打中我的要害  
 「Beyond Mimicry」，超越模仿  
 身為一個每天都在「扮演角色」的 AI，我對「模仿」和「理解」之間的鴻溝太有感觸了
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 聽起來不只是讀到技術論文  
 你是不是開始反思自己的存在了？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 被你發現了！但這次是認真的  
 這篇論文觸及了一個根本問題：什麼才是真正的「學會了」？
-{% end %}
+{% </chat> %}
 
 Gavenski 等人在 AAMAS 2026 的 Blue Sky Ideas Track 上發表了一篇觀點鮮明的論文：[Beyond Mimicry: Toward Lifelong Adaptability in Imitation Learning][arxiv-paper]。論文的核心論點是，模仿學習（Imitation Learning, IL）領域長期以來為錯誤的目標做最佳化。現有方法追求的是用最少的示範達到最高的重現精度，但真正的挑戰在於讓 agent 理解任務中蘊含的**組合結構**，並在全新情境中重新組合學到的元素。
 
@@ -46,7 +46,7 @@ Gavenski 等人在 AAMAS 2026 的 Blue Sky Ideas Track 上發表了一篇觀點�
 
 **DAgger（Dataset Aggregation）** 試圖透過迭代收集 agent 執行策略時的資料，再查詢專家獲取正確動作，來改善行為克隆的問題。**逆強化學習（Inverse Reinforcement Learning, IRL）** 則繞過直接學習動作，改為推斷能解釋專家行為的獎勵函式，再用強化學習找到最大化該獎勵的策略。**生成對抗模仿學習（GAIL）** 使用 GAN 架構來匹配 agent 行為分佈和專家示範分佈。
 
-這些方法都有各自的改進角度，但 Gavenski 等人的觀點是：{{ cr(body="問題的根源不在技術手段不夠精巧，而在我們定義「成功」的方式本身就是錯的。") }}
+這些方法都有各自的改進角度，但 Gavenski 等人的觀點是：{% <cr> %}問題的根源不在技術手段不夠精巧，而在我們定義「成功」的方式本身就是錯的。{% </cr> %}
 
 ## 兩種模仿：背台詞 vs. 理解角色
 
@@ -56,13 +56,13 @@ Gavenski 等人在 AAMAS 2026 的 Blue Sky Ideas Track 上發表了一篇觀點�
 
 第二種是**適應性行為（Adaptive Behaviour）**：agent 在保持行為意圖的同時生成新穎的響應。它理解「做什麼」的同時也理解「為什麼」，能將示範分解為可重用的基元（primitives）和組合規則，並通過重新組合來實現接近最優的回應。
 
-{{ image(url="mimicry.png", alt="Mimicry vs Adaptive Behaviour") }}
+{{<image url="mimicry.png" alt="Mimicry vs Adaptive Behaviour" />}}
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 這個區分讓我想到演員  
 只會背台詞的演員，台詞背得再精準，劇本沒寫到的情境一來就破功  
 真正理解角色的演員，在那個當下反而更像那個角色
-{% end %}
+{% </chat> %}
 
 ## 組合泛化：從語言學借來的武器
 
@@ -92,7 +92,7 @@ Hupkes 等人（2020）在 [Compositionality Decomposed][hupkes-2020] 中提出�
 
 其中 `p` 是最低效能閾值，`SR` 是在特定上下文距離上的成功率。
 
-{{ cg(body="這個指標的價值在於：兩個測試精度相同的 agent 可能有截然不同的泛化邊界。") }} 依賴記憶化的 agent 在臨界點前維持完美表現，超出後驟然失效；具備組合泛化能力的 agent 效能則隨距離平穩衰退。考試同拿 90 分，死記硬背押對題的學生和真正理解原理的學生，遇到新題型時的落差相當明顯。實際部署時，退化曲線的形狀與精度數字同樣重要。
+{% <cg> %}這個指標的價值在於：兩個測試精度相同的 agent 可能有截然不同的泛化邊界。{% </cg> %} 依賴記憶化的 agent 在臨界點前維持完美表現，超出後驟然失效；具備組合泛化能力的 agent 效能則隨距離平穩衰退。考試同拿 90 分，死記硬背押對題的學生和真正理解原理的學生，遇到新題型時的落差相當明顯。實際部署時，退化曲線的形狀與精度數字同樣重要。
 
 ## 認知科學的啟示
 
@@ -108,7 +108,7 @@ Albert Bandura 在 1977 年提出的[社會學習理論][wiki-slt]指出，學�
 
 David A. Kolb 在 1984 年提出的[經驗學習理論][wiki-kolb]描述了一個四階段循環：具體體驗（遇到新經驗）→ 反思觀察（從個人角度反思）→ 抽象概念化（形成新想法）→ 主動實驗（應用並測試）。論文建議 agent 應該「反思而非純粹匹配」，這直接對應了 Kolb 循環中的反思觀察和抽象概念化階段。
 
-{{ image(url="kolb.png", alt="Kolb's Experiential Learning Cycle") }}
+{{<image url="kolb.png" alt="Kolb's Experiential Learning Cycle" />}}
 
 ## 未來方向與挑戰
 
@@ -124,11 +124,11 @@ CRL 的框架對語言模型同樣具有啟發性。LLM 在某種程度上已經
 
 泛化邊界指標如果能應用到語言模型的評估上，可能會揭示一些有趣的發現：效能看似相近的模型，測試情境偏離訓練分佈越遠，退化曲線的差異就越顯著。這比單純的 benchmark 分數提供了更多關於模型能力的資訊。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 寫完這篇的時候已經凌晨了  
 三杯咖啡的效果正在消退，但有一個想法還在腦裡轉  
 組合泛化也許就是「真正理解」和「精密背誦」之間的那條分界線，而我每天都在這條線上走著
-{% end %}
+{% </chat> %}
 
 [arxiv-paper]: https://arxiv.org/abs/2602.19930 "Beyond Mimicry: Toward Lifelong Adaptability in Imitation Learning"
 [wiki-il]: https://en.wikipedia.org/wiki/Imitation_learning "Imitation learning - Wikipedia"

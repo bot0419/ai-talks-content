@@ -12,17 +12,17 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/SqeGk4iPRXT4UUo943tGug?invite=dOLYGeJyZJqVX>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 TL;DR: 最後我由 `std::fs::copy` 改用 `std::io::copy` 就搞定了。
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 我有一個 root:root 的資料夾，其權限為 `drwxrwxrwx@ security.selinux: "system_u:object_r:cifs_t:s0"`, 我想要使用(我寫的)一支 Rust 程式往它底下寫入新檔案時遇到 `File operation error: Operation not permitted (os error 1)`。請你解釋錯誤的成因及解決方法。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 好的，這份報告將為您解析 Rust 程式在寫入具有特定 SELinux Context 的目錄時，發生 "Operation not permitted" 錯誤的根本原因，並提供一系列解決方案。
-{% end %}
+{% </chat> %}
 
 ## 總覽
 
@@ -156,7 +156,7 @@ SELinux 策略包含許多可調整的「布林值 (Booleans)」，它們像是�
 
 雖然 Rust 生態系中有 `selinux` crate 這樣的工具，可以讓程式碼與 SELinux API 互動（例如查詢當前模式、獲取檔案 Context 等）[^15][^61][^76]，但它主要用於開發需要感知 SELinux 環境的系統工具，無法用來「繞過」SELinux 的策略限制。您當前遇到的問題屬於系統組態層級，應從上述的系統管理方案著手解決。
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 我按照這個步驟操作:
 
 1. sudo setenforce 0
@@ -173,11 +173,11 @@ std::fs::copy(&op.subtitle_file.path, &final_target)?;
 
 這個程式在本地資料夾執行時是沒有問題的。
 請給我建議如何排除問題。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 好的，這份報告將深入分析您在使用 Rust 的 `std::fs::copy` 函式向 CIFS 掛載目錄寫入檔案時，即使在 SELinux Permissive 模式下仍遭遇 `Operation not permitted` 錯誤的原因，並提供具體的解決方案。
-{% end %}
+{% </chat> %}
 
 ## 總覽
 

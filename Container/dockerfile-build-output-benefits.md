@@ -16,19 +16,19 @@ archive = """
 
 👉 <a href="https://xn--jgy.tw/Container/multi-stage-containerfile-cicd/">擺脫 CI/CD 廠商鎖定 (Vendor Lock-in) —— 以 Containerfile 實現跨平台流程 - 琳的備忘手札</a>"""
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 有同事問我，為什麼我的 CI 是在 Containerfile 裡建置，而不是直接寫在 CI yml 中於 runner 上直接建置 (那是個不會產出 container image 的專案)，這跟一般做法不太一樣。
 
 在 container 中建置確實是有著很多好處，而不是單純因為我喜歡 container 而已。😉
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 explain what is the benefit of building project in dockerfile and --output the complied files
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在使用 Dockerfile 建立專案時，有幾個主要的好處，特別是在編譯和輸出檔案方面：
-{% end %}
+{% </chat> %}
 
 ## **使用 Dockerfile 的好處**
 

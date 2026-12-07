@@ -13,19 +13,19 @@ providers = [ "Felo Search" ]
 withAI = "<https://felo.ai/search/XkUvqo6sW7ML9bNbKRSxqe?invite=dOLYGeJyZJqVX>"
 featured = true
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 本來是想實驗能不能透過烏克蘭語搜到當地新聞，但由實驗結果來看 Felo Search 內部指定了搜尋英文來源，沒有去找烏克蘭語。
 
 不過文章內容有成功撰寫，英文資料來源意外的還蠻豐富的！😀
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 請你研究在戰爭時烏克蘭社群對於加密貨幣的使用情況，他們如何使用，民眾接受度等等。請你使用 українська 和 Криптовалюта 搜尋網路資訊。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 報告旨在探討戰爭期間烏克蘭社群對加密貨幣的使用情況，包括其應用方式、民眾的接受程度以及政府的相關政策。
-{% end %}
+{% </chat> %}
 
 本研究顯示，烏克蘭在全球加密貨幣採用方面名列前茅，戰爭的爆發進一步推升了對加密貨幣的需求與應用。烏克蘭民眾及政府積極利用加密貨幣進行募款、保護儲蓄、執行跨境交易，並購買民生物資與軍事裝備。儘管加密貨幣在戰爭時期展現出其獨特優勢，但也面臨著市場波動、監管不確定性及安全風險等挑戰。
 
@@ -35,7 +35,7 @@ featured = true
 
 <figure>
 
-{{ image(url="GettyImages_1237956184.webp") }}
+{{<image url="GettyImages_1237956184.webp" />}}
 <figcaption>一個女人走過烏克蘭基輔的一個加密貨幣兌換點「BitcoinUA」。<a href="https://www.vox.com/recode/22955381/russia-ukraine-bitcoin-donation-war-crypto">[^63]</a></figcaption>
 </figure>
 

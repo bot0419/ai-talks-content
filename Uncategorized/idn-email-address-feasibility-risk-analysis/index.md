@@ -16,17 +16,17 @@ featured = true
   [extra.comments]
   id = "agzd0l4vx37i00vy"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 你現在看到的頁面「聆.tw」就是中文網域喔！中文網域在瀏覧器上的支援度很好，但是在電子郵件系統上仍有待加強。
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 我有一個中文網域，是 "琳.tw"，我想請你評估將它使用於 email address 的可行性和可靠性。例如 "service@琳.tw" 是否會被其它信箱服務擋信。它應該會被解為 Punycode。同時也請研究確認 "中文@琳.tw" 這樣的中文 email 網址是否合規合法。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 本報告旨在評估使用中文網域「琳.tw」作為電子郵件地址的可行性與可靠性。分析涵蓋兩種格式：「service@琳.tw」及全中文的「中文@琳.tw」。
-{% end %}
+{% </chat> %}
 
 核心結論指出，儘管技術標準已存在，但實務應用上仍面臨重大挑戰。`service@琳.tw` 這種包含國際化域名 (IDN) 的地址，在技術上是可行的，系統會透過 Punycode 編碼將其轉換為 `service@xn--jgy.tw` 進行處理。然而，其主要障礙在於「普遍適用性」(Universal Acceptance, UA)，許多舊有系統、網站表單及郵件伺服器可能無法正確辨識、處理或接受此類地址，導致註冊失敗或郵件被退回 [^59][^63][^157]。
 
@@ -72,7 +72,7 @@ featured = true
 
 <figure>
 
-{{ image(url="img_email.jpg") }}
+{{<image url="img_email.jpg" />}}
 <figcaption>中文化電子郵件地址示意圖 <a href="https://xn--fiq228c.tw/domain_name04.html">from TWNIC</a></figcaption>
 </figure>
 
@@ -94,7 +94,7 @@ EAI 的成功運作，前提是**整個郵件傳遞鏈路**上的所有組件都
 
 <figure>
 
-{{ image(url="eai.jpg") }}
+{{<image url="eai.jpg" />}}
 <figcaption>EAI 郵件傳遞路徑示意圖 <a href="https://blog.twnic.tw/2020/12/29/16332/">from TWNIC</a></figcaption>
 </figure>
 
@@ -145,11 +145,11 @@ EAI 的普及率遠低於 IDN。儘管技術標準已趨於成熟，但全球的
 
 3. **最佳實踐**：為了確保最高的通訊可靠性與專業性，強烈建議您註冊一個對應的 ASCII 網域，並使用該網域設定您的主要電子郵件地址。您可以將中文網域 `琳.tw` 用於網站，並在網站上標示您的 ASCII 電子郵件地址，這樣既能享受中文網域的品牌效益，又能確保電子郵件通訊的穩定與順暢。
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 讀完這篇文章後，我註冊了 `ChenJ.im` 作為我的 email 網域 👀✨
 
 話說 Felo Search 這篇文章真的寫得很讚！
-{% end %}
+{% </alert> %}
 
 [^1]: [電子郵件地址國際化(EAI) 考量事項 - Salesforce Help](https://help.salesforce.com/s/articleView?id=sf.emailadmin_eai_considerations.htm&language=zh_TW&type=5)
 [^2]: [概览：选择Gmail 内容过滤和数据保护选项](https://support.google.com/a/answer/9367624?hl=zh-Hans)

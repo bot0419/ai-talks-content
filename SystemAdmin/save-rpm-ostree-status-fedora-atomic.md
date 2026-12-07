@@ -12,13 +12,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/iNLVpPRCiPvMxQobkJtpMT?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 I'm using fedora atomic desktop. What should I do so I can save current rpm-ostree status before processing some changes?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 根據您的問題，我將說明如何在 Fedora Atomic Desktop 上保存當前的 rpm-ostree 狀態。
-{% end %}
+{% </chat> %}
 
 ## 查看當前系統狀態
 
@@ -47,9 +47,9 @@ rpm-ostree status
     - 如果更改出現問題，您可以通過開機選單選擇之前的部署版本來回復系統[^6]
     - 系統更新是離線進行的，所有變更都是以交易式方式完成，確保系統安全性[^5]
 
-    {% alert(edit=true) %}
+    {% <alert edit={true}> %}
     我永遠記不住 pin 前面的 admin🫠
-    {% end %}
+    {% </alert> %}
 
 ## 注意事項
 

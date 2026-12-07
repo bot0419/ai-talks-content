@@ -12,13 +12,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/2UmhQB3kz92ULcSuK8mohJ?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 請以淺顯易懂的方式解釋給外行人為何在影片串流壓縮時，比起純色和銳利邊緣圖像，漸層色會更明顯的畫質降低
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在影片串流壓縮過程中，漸層色比純色或銳利邊緣的圖像更容易出現畫質降低的現象，這主要與壓縮技術的運作原理和人眼對顏色的感知特性有關。以下以淺顯易懂的方式解釋原因：
-{% end %}
+{% </chat> %}
 
 ## 為什麼漸層色在影片串流壓縮時更容易出現畫質降低？
 

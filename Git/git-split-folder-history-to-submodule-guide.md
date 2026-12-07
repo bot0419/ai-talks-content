@@ -12,17 +12,17 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/UqbWZeznB3uZARr3aTMD2e?invite=dOLYGeJyZJqVX>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 我後來使用 `git filter-repo` 搞定部落格的 content 拆分，使得內容部落格更新和部落格程式碼的歷史不會混在一起。
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 生成一篇指南，如何將 git commit 記錄拆開，將涉及變更了某一個指定的資料夾下檔案的 commit 全部分開到另一個樹? 我的目的是將某一個資料夾分開為 git submodule
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 本指南旨在詳細說明如何將 Git 專案中特定資料夾的變更歷史記錄分離出來，並將該資料夾轉換為一個獨立的 Git Submodule。
-{% end %}
+{% </chat> %}
 
 這個過程主要包含兩個階段：首先，將目標資料夾及其完整的提交歷史提取到一個全新的 Git 倉庫；其次，在原始專案中移除該資料夾，並將新建立的倉庫作為 Submodule 引入。透過這種方式，可以實現更模組化的專案管理，讓主專案和子模組各自獨立發展和版本控制。
 

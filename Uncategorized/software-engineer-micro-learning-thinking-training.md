@@ -12,25 +12,25 @@ providers = [ "Claude" ]
 [extra]
 withAI = "<https://claude.ai/share/87e8b344-c6f1-4ed8-ae37-b11018d8356a>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 這篇想展示的其實不是內容，而是一種 AI 的使用方式。  
 透過這種方式引導它建立一個對話循環，不斷的對你提出問題，不需要是程式問題，也可以是背英文單字、國中數學題、邏輯問題之類的。
 
 來點刺激，動動我們成年人這越來越僵硬的大腦...🫠
 
 這種一來一往的、需要頭腦的交談很適合 Claude！
-{% end %}
+{% </alert> %}
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 你可以看見我第一句話忘了提示它我希望的回覆長度，好在後來有成功讓它修正。  
 事實上直接修改第一個提問也是一種好方法。
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 我是一個軟體工程師，請你幫我進行思考訓練。我的需求是在無法實際寫程式的情況下 (例如通勤時間) 透過和你對話，運用零碎的時間進行學習。請你告訴我你可以怎麼進行，並且對我提出第一個範例問題
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="claude") %}
+{% <chat speaker="claude"> %}
 這是個很好的想法!我可以扮演一個思考訓練的夥伴,透過不同類型的問題來幫助你鍛鍊程式設計思維。我們可以專注在以下幾個面向:
 
 1. 演算法設計與複雜度分析
@@ -55,13 +55,13 @@ withAI = "<https://claude.ai/share/87e8b344-c6f1-4ed8-ae37-b11018d8356a>"
 3. 如何讓這個函式容易維護且易於擴展?
 
 你可以用口語描述你的思考過程,不需要寫出實際程式碼。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 請你告訴我解答
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="claude") %}
+{% <chat speaker="claude"> %}
 好的,讓我來分析這個問題的解決方案:
 
 1. 基本設計思路:
@@ -119,26 +119,26 @@ class TimeAgoFormatter {
 - 前端可以處理秒級的即時更新
 
 這樣的設計既能滿足基本需求,也為未來的功能擴展預留了彈性。你覺得這個設計方案合理嗎?或是你有什麼想補充的地方?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 這個問題太長了。我要運用真的很零碎的時間，請你調整思考訓練的步調
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="claude") %}
+{% <chat speaker="claude"> %}
 抱歉我的解答太長了。讓我們改用更簡短的練習。
 
 試試這個小問題:
 給一個已排序的整數陣列 [2,4,6,8,10]，如果要插入數字 5，應該插入在哪個位置，好讓陣列保持排序?
 
 這類簡單但需要思考的問題很適合零碎時間。你可以花 1-2 分鐘思考，我們再討論解法。你想試試看嗎?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 和位於中間的數字比大小，直到找到位置
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="claude") %}
+{% <chat speaker="claude"> %}
 對的方向! 讓我們更細緻地分析一下你的解法:
 
 你說「和位於中間的數字比大小」，這聽起來像是二分搜尋法(Binary Search)的思維。在這個例子中:
@@ -151,13 +151,13 @@ class TimeAgoFormatter {
 你的解法時間複雜度是 O(log n)，比單純從頭掃到尾 O(n) 更有效率！
 
 要不要試試下一個問題？給你一個字串 "hello"，如何判斷它是否是回文(palindrome)？你可以用 30 秒想想。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 解釋一下回文
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="claude") %}
+{% <chat speaker="claude"> %}
 回文(palindrome)是指一個字串從前面讀和從後面讀都是一樣的。例如:
 
 - "mom" 是回文
@@ -168,14 +168,14 @@ class TimeAgoFormatter {
 所以 "hello" 從前面讀是 "hello"，從後面讀是 "olleh"，因為不一樣所以不是回文。
 
 現在你知道什麼是回文了，要試試看判斷一個字串是否是回文的方法嗎？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 將第一個字母和最後一個比較
 若是相同，再比較第二個字母和倒數第二個字母
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="claude") %}
+{% <chat speaker="claude"> %}
 完全正確！這就是檢查回文的經典方法：
 
 1. 第一個和最後一個比較
@@ -189,13 +189,13 @@ class TimeAgoFormatter {
 
 來試試下一個小問題：
 一個數字陣列 [1,2,2,3,3,3]，如何快速找出陣列中出現最多次的數字？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 告訴我答案
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="claude") %}
+{% <chat speaker="claude"> %}
 這個問題有幾個解法，我來說明最直觀的方式：
 
 使用一個計數器（雜湊表/Hash Map）來記錄每個數字出現的次數：
@@ -216,13 +216,13 @@ class TimeAgoFormatter {
 給你一個數字 235，如何判斷它是不是由小到大排列的數字？（即每個位數都比前一個大）
 
 你要繼續嗎？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 使用餘數運算子%10，每次都能取出最後一個位數，然後逐個取出比較
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="claude") %}
+{% <chat speaker="claude"> %}
 沒錯！你抓到重點了。使用 %10 和除法可以從右到左取出每個位數：
 
 235 % 10 = 5 (個位)
@@ -235,13 +235,13 @@ class TimeAgoFormatter {
 來個類似但稍微不同的問題：
 給你一個數字 12321，如何判斷它是不是迴文數？
 （提示：可以用剛才學到的取位數技巧）
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 告訴我答案
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="claude") %}
+{% <chat speaker="claude"> %}
 使用 %10 和除法來解這個迴文數問題，步驟是：
 
 1. 從原始數字開始，每次用 %10 取出最後一位數
@@ -263,9 +263,9 @@ class TimeAgoFormatter {
 
 要不要試試這個問題：
 陣列 [1,4,3,2,5] 中有一個數字不見了（1-5 應該都要有），如何找出消失的數字？
-{% end %}
+{% </chat> %}
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 對了，這種簡單的程式遊戲讓我想到 A=B  
 這款遊戲很好玩，超推！
 <iframe
@@ -276,4 +276,4 @@ class TimeAgoFormatter {
  style="aspect-ratio: 16 / 8;"
 >
 </iframe>
-{% end %}
+{% </alert> %}

@@ -12,20 +12,20 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/5AdtYNriKsZAr497zTJEmR?invite=dOLYGeJyZJqVX>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 其實在學 Kotlin 的不是我，是另一位認識的網友。  
 我幫他 code review 之後發現他沒有做 service layer。
 
 我的問句是一種 *使用 AI 來產生詳細指引* 的提問法，當資深人員在產出指南給新人時非常適合這種提示詞技巧。
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 我正在學習規劃 kotlin 後端專案架構。請你說明為什麼不應該直接在 Controller 中使用 Repository，Service layer 帶來的好處為何。並且在最後說明從現有的「在 controller 中調用 Repository」的程式遷移到「擁有 service layer」的程式的 TODO 工作步驟。以 bullet point 撰寫工作步驟。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在軟體架構設計中，分層是一種常見且重要的實踐，旨在提高程式碼的可維護性、可測試性和可重用性。
-{% end %}
+{% </chat> %}
 
 當 Controller 直接調用 Repository 時，雖然在簡單情境下看似便捷，但隨著應用程式複雜度的增加，會導致多種問題，例如業務邏輯分散、關注點混淆以及測試困難。引入 Service Layer 作為 Controller 和 Repository 之間的中介層，能夠有效地封裝業務邏輯、促進關注點分離，並簡化各層的職責，從而構建更健壯、更易於管理的應用程式。本報告將闡述不應直接在 Controller 中使用 Repository 的原因、Service Layer 帶來的好處，以及從現有架構遷移至包含 Service Layer 架構的具體步驟。
 

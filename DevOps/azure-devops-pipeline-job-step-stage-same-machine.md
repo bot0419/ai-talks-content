@@ -12,17 +12,17 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/AC8hKuBumJKJcVeQpuKcok?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 For azure devops pipeline, Do jobs run on the same machine?  
 Do steps run on the same machine?  
 Do stages run on the same machine?
 
 Do I have to write them in the same job if those tasks must run on the same machine?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在 Azure DevOps Pipeline 中，不同層級的任務在機器上的執行方式有明確的規則。以下詳細說明 stages、jobs 和 steps 的執行機制。
-{% end %}
+{% </chat> %}
 
 ## Steps 在同一機器上執行
 

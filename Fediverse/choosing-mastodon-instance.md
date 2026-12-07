@@ -12,19 +12,19 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/C89zWhcQnp5EUszyCzMz5R?invite=dOLYGeJyZJqVX>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 被同事問到了「為什麼你的 Mastodon 不是用官方的？」這樣的問題。
 
 對於只用過中心化社群媒體的人來說，「實例」這個概念可能有點難以理解。我當時生成了這篇文章，來解釋為什麼他不該選官方的那一個。
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 when I am choosing a mastodon instance, why should I choose another instance other then the official one?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在選擇 Mastodon 實例時，許多用戶面臨是否使用官方實例或選擇其他實例的抉擇。選擇非官方實例可以帶來多方面的優勢，以下將詳細說明這些理由。
-{% end %}
+{% </chat> %}
 
 不同實例的優缺點
 ------------

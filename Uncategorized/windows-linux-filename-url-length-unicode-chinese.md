@@ -12,13 +12,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/KEr5tsZwrixxPkB3oVDZwy>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 以正體中文詳細解說「檔案名稱」以及「網址」的長度限制在 Windows 和 Linux 各是多長，程式設計時以什麼長度為標準為適當，並說明全型中文字的情況時，在各個情況下字數限制如何計算。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 根據搜尋結果，我將詳細分析相關問題。
-{% end %}
+{% </chat> %}
 
 ## 檔案名稱長度限制與程式設計標準
 
@@ -123,11 +123,11 @@ function truncateByBytes(text, maxBytes) {
 
 此方案可同時處理中英文混雜情境，確保裁切後不產生亂碼[^10]。
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 一言以蔽之：≤255 bytes  
 若是單純以字元數來計算，由於中文字元可以佔三個 bytes  
 保險起見總路徑長度不要超過 85 字元。
-{% end %}
+{% </alert> %}
 
 [^1]: [Count length of value within a cell with full-width characters](https://stackoverflow.com/questions/68412744/count-length-of-value-within-a-cell-with-full-width-characters)
 [^3]: ["Linux has a 255 bytes limitation for file names (this translates ...](https://news.ycombinator.com/item?id=19242579)

@@ -12,21 +12,21 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/SKynbzHhVDe4SwYqzuNHrg?invite=dOLYGeJyZJqVX>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 我的中英夾雜菜英文 🤪 反正 AI 看得懂。
 
-密技: {% ch() %}*「幫我把以下文字翻譯成很難的英文」*  
+密技: {% <ch> %}*「幫我把以下文字翻譯成很難的英文」*  
 提示詞工程實務經驗顯示，使用英文輸入的表現總是比中文輸入要好，尤其是使用「很難的英文」能讓它的表現更上一層樓。  
-真心不騙，盡量用英文！{% end %}
-{% end %}
+真心不騙，盡量用英文！{% </ch> %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 explain rust TempDir::new(), if I run tests 並行的 and create files under TempDir::new(), will them conflict with eachother?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 根據搜尋結果，我將詳細分析相關問題。
-{% end %}
+{% </chat> %}
 
 ## **Rust 的 `TempDir::new()` 是什麼？**
 

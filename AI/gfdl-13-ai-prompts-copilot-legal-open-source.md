@@ -13,19 +13,19 @@ providers = [ "Felo Search" ]
 withAI = "<https://felo.ai/search/F5i4Tr7dTLJYJ4TQ8vwYYT?invite=dOLYGeJyZJqVX>"
 disclaimer = "本文為 AI 生成之一般性資訊，並非專業法律建議。"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 我目前使用 GFDL 1.3 授權我的 [jim60105/prompt](https://github.com/jim60105/prompt) 及 [jim60105/copilot-prompt](https://github.com/jim60105/copilot-prompt) 兩個專案。
 
 我過往使用 GFDL 1.3 來授權我的部落格文章、說明文件等非程式碼創作，但是對於使用在提示詞上面是否合適仍有一些疑慮。🤔
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 深入研究解釋 GFDL1.3 授權，並說明它在 GitHub Copilot copilot-instructions.md 和其它工具的提示詞分享發佈時的適用性。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 本報告深入解析 GNU 自由文件授權條款 1.3 (GFDL 1.3)，並探討其在分享 AI 提示詞（Prompts），特別是如 GitHub Copilot 的 `copilot-instructions.md` 等設定檔時的適用性。
-{% end %}
+{% </chat> %}
 
 GFDL 1.3 是一項「左版（Copyleft）」授權條款，旨在確保文件資料能像自由軟體一樣，擁有被自由複製、修改與散佈的權利，且其衍生作品也必須繼承同樣的自由 [^116][^113]。
 
@@ -61,9 +61,9 @@ GFDL 1.3 的一個重要更新是，它允許在特定條件下，將 GFDL 授�
 
 ### 提示詞是否構成受著作權保護的「著作」？
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 這段 Felo Search 援引的資料來源是針對「AI 生成品」的法律地位進行分析，而非探討「提示詞本身」的著作權地位。它不小心將兩者混淆了。
-{% end %}
+{% </alert> %}
 
 著作權法保護的是思想的「表達」，而非「思想」本身 [^86]。提示詞在法律上常被視為向 AI 下達的指令或傳達創作概念，更接近於「思想」或「方法」，而非具有原創性的「表達」[^17][^60]。
 

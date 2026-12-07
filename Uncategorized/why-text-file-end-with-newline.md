@@ -12,17 +12,17 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/oCKPWwPo8n5kEgrXo9j3X9?invite=dOLYGeJyZJqVX>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 記得當時 tech lead 在公司內釋出了一份 `.editorconfig` (C# 的專案層級規範文件)，其中定義了*不*以換行符結尾。這和我的個人習慣不同，且以換行符結尾是有歷史意義的。於是我當時做了這份 Felo Search 來輔佐我的觀點，提議改變規範。
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 我是否應該要在 text 文件的最後以空行結尾
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 根據搜尋結果，我將詳細分析是否應該在文字檔案末尾加入空行。
-{% end %}
+{% </chat> %}
 
 ## 為什麼需要空行結尾
 

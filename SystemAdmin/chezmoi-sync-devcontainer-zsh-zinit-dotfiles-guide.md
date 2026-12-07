@@ -13,13 +13,13 @@ providers = [ "Felo Search" ]
 withAI = "<https://felo.ai/search/GqYU9zzk74TNxaNG6dJ5LJ?invite=dOLYGeJyZJqVX>"
 featured = true
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 生成一篇指南，內容是如何使用 chezmoi 來同步 devcontainer 環境。指南中要包含如此做的優點以及實際操作指令。另外提及 zsh 以 zinit 管理器安裝應用的說明，和 chezmoi 搭配使用可以在 devcontainer 達成什麼事。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 本指南旨在說明如何運用 `chezmoi` 工具來同步化 `devcontainer` 開發環境中的個人化配置，特別是針對 Zsh shell 環境以及如何透過 `zinit` 插件管理器來安裝及管理工具。
-{% end %}
+{% </chat> %}
 
 透過 `chezmoi`，開發者能夠確保在不同的 `devcontainer` 實例中擁有一致且客製化的 dotfiles（如 `.zshrc`, `.gitconfig` 等設定檔）。結合 `zinit` 管理 Zsh 插件，可以進一步提升終端機的效率與使用體驗，例如自動建議、語法高亮和自訂佈景主題。這種組合讓開發者在任何 `devcontainer` 中都能快速啟動一個熟悉且功能強大的開發環境，大幅提升工作流程的順暢度與生產力。
 
@@ -165,7 +165,7 @@ Dev Containers（開發容器）提供了一個完整且隔離的開發環境，
         為了在非互動式環境（如 Dev Container）中順利運作，並正確指定 dotfiles 的來源目錄，您的 `chezmoi` 設定檔 (通常是 `~/.config/chezmoi/chezmoi.toml` 的模板版本，存放在 dotfiles 儲存庫中，例如 `private_dot_config/chezmoi/chezmoi.toml.tmpl`) 可能需要如下調整 [^3][^99][^124]：
 
         ```toml
-        {{- $isCodespaces := env "CODESPACES" | not | not -}}
+{% raw %}        {{- $isCodespaces := env "CODESPACES" | not | not -}}
         {{- $isRemoteContainer := env "REMOTE_CONTAINERS" | not | not -}}
         # sourceDir 是 VS Code/Codespaces 複製 dotfiles 的位置
         sourceDir = {{ .chezmoi.sourceDir | quote }}
@@ -178,10 +178,10 @@ Dev Containers（開發容器）提供了一個完整且隔離的開發環境，
             email = "your-email@example.com" # 非互動式環境中設定預設值
         {{- else }}
             email = {{ promptString "email" | quote }}
-        {{- end }}
+        {{- end }}{% endraw %}
         ```
 
-        這段設定會偵測是否在 Codespaces 或 Remote Containers 環境中，並相應地調整行為，例如避免互動式提示。`sourceDir = {{ .chezmoi.sourceDir | quote }}` 這一行特別重要，它告訴 `chezmoi` 在容器內何處尋找 dotfiles 的原始檔案。
+        這段設定會偵測是否在 Codespaces 或 Remote Containers 環境中，並相應地調整行為，例如避免互動式提示。{% raw %}`sourceDir = {{ .chezmoi.sourceDir | quote }}`{% endraw %} 這一行特別重要，它告訴 `chezmoi` 在容器內何處尋找 dotfiles 的原始檔案。
 
 * **方法二：使用 Dev Container Feature `chezmoi`**
     社群提供了一些 Dev Container Features，可以直接在 `devcontainer.json` 中啟用 `chezmoi` [^28][^38][^51]。
@@ -278,11 +278,11 @@ Dev Containers（開發容器）提供了一個完整且隔離的開發環境，
 
 ### 成果展示與提示
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 歡迎查看我的 dotfiles repo: [jim60105/dotfiles](https://github.com/jim60105/dotfiles)
 
 它是本文的配置成果再加上各種改造的產物 😆
-{% end %}
+{% </alert> %}
 
 * Dev Container 成功啟動後，您的終端機應該已經是配置好的 Zsh 環境。
 * **VS Code 終端機設定**：若 Zsh 未自動成為預設 shell，您可能需要在 VS Code 的設定中 (通常是 `devcontainer.json` 內的 `customizations.vscode.settings`) 指定：

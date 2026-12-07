@@ -12,13 +12,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/a5cRjmpd3EBQ3tx8txhQKX?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 Find the location of KDE Plasma configuration files and provide a complete guide to transfer them from one computer to another.
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 本研究報告旨在提供一份關於 KDE Plasma 桌面環境設定檔位置的完整分析，並詳細闡述如何將這些設定從一台電腦轉移至另一台電腦。
-{% end %}
+{% </chat> %}
 
 研究發現，KDE Plasma 的設定檔並未集中存放於單一目錄，而是分散在使用者家目錄下的多個隱藏資料夾中，主要是 `~/.config` 和 `~/.local/share` [^12][^17][^24]。這種分散式結構使得手動備份與遷移變得複雜 [^14][^25][^47]。
 
@@ -102,14 +102,14 @@ ColorScheme=BreezeDark
 
     此指令會複製 `kdeconnect` 目錄，以及所有以 `k` 和 `plasma` 開頭的檔案和目錄 [^62]。使用者可依據 `ls` 指令的輸出，手動增加其他需要的設定檔（例如非 KDE 應用程式的設定）。
 
-    {% alert(edit=true) %}
+    {% <alert edit={true}> %}
     `k*` 和 `kdeconnect/` 是重覆選取，正確指令應為：
 
 ```bash
 cp -R k* plasma* ~/plasma-backups/
 ```
 
-    {% end %}
+    {% </alert> %}
 
 3. **封存備份**: 將整個備份目錄壓縮成一個 tar 存檔，方便傳輸。
 
@@ -136,9 +136,9 @@ cp -R k* plasma* ~/plasma-backups/
 
 ### 方法二：使用專用工具
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 我個人使用了手動方法，以下工具未經測試。
-{% end %}
+{% </alert> %}
 
 為了簡化遷移過程並降低出錯風險，社群開發了多款專用工具 [^2][^7][^13]。
 

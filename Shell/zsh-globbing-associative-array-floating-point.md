@@ -13,16 +13,16 @@ providers = [ "Felo Search" ]
 withAI = "<https://felo.ai/search/mbHKVG9UzZisrxkaHHnSxU?invite=dOLYGeJyZJqVX>"
 featured = true
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 深入研究 what are the advantages of Zsh over Bash?  
 對於一個開發者，在撰寫兩種 shell script 時要特別注意什麼它們不一樣的地方?  
 說明在撰寫 .zsh shell script 時和 bash script 有什麼不同之處，有哪些不同的語言特性可供使用。  
 Why should I choose Zsh?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 根據搜尋結果，我將詳細分析相關問題。
-{% end %}
+{% </chat> %}
 
 Zsh (Z Shell) 是一種功能強大且高度可自訂的 Unix shell，它在 Bash (Bourne-Again Shell) 的基礎上進行了擴展，特別是在互動式使用方面提供了顯著的優勢。對於開發者而言，Zsh 透過其進階的自動補全、豐富的插件生態系統、美觀的主題以及拼字校正等功能，大幅提升了命令列操作的效率與體驗[^3][^10][^107]。儘管 Zsh 在互動性上勝出，Bash 憑藉其在絕大多數 Linux 發行版中的預設地位，依然是撰寫具備最高可攜性腳本的首選[^11][^36][^163]。
 
@@ -111,13 +111,13 @@ Zsh 由 Paul Falstad 於 1990 年開發，是一種功能極為豐富的 Unix sh
 
 最理想的策略是兩者兼顧：將 Zsh 設定為您的預設登入 shell，享受其帶來的高效互動體驗；同時，在撰寫需要部署到多個環境的腳本時，繼續使用 Bash，並在 shebang 中明確指定 `#!/bin/bash`[^146]。如此一來，開發者便能同時享有 Zsh 的現代化便利與 Bash 的穩定可攜性。
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 請你以實際的程式碼詳細展示 Zsh 的 通配符擴展 (Globbing)、關聯陣列、浮點數運算 的使用方法
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 我將透過實際的程式碼範例來詳細展示 Zsh 的通配符擴展 (Globbing)、關聯陣列和浮點數運算功能。
-{% end %}
+{% </chat> %}
 
 ## Zsh 通配符擴展 (Globbing)
 
@@ -269,7 +269,7 @@ echo "伺服器埠號: ${server_config[port]}"
 ## 關聯陣列的進階操作
 
 ```zsh
-#!/bin/zsh
+{% raw %}#!/bin/zsh
 
 typeset -A database_config
 database_config=(
@@ -313,7 +313,7 @@ echo "設定項目總數: ${#database_config}"
 
 # 刪除特定鍵
 unset "database_config[mysql_password]"
-echo "刪除密碼後的設定項目數: ${#database_config}"
+echo "刪除密碼後的設定項目數: ${#database_config}"{% endraw %}
 ```
 
 ## 實用的關聯陣列範例
@@ -432,7 +432,7 @@ echo "arctan(1): $(atan(1))"
 ## 實用的浮點數運算範例
 
 ```zsh
-#!/bin/zsh
+{% raw %}#!/bin/zsh
 zmodload zsh/mathfunc
 
 echo "=== 實用浮點數運算範例 ==="
@@ -501,7 +501,7 @@ calculate_statistics() {
 
 echo ""
 echo "統計計算:"
-calculate_statistics 12.5 15.3 18.7 14.2 16.8 13.9 17.1
+calculate_statistics 12.5 15.3 18.7 14.2 16.8 13.9 17.1{% endraw %}
 ```
 
 ## 浮點數比較和條件判斷

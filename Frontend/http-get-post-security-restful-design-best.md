@@ -12,13 +12,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/ATa8WPUDvmREgtonjRv3eW?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 我們公司的開發安全指引中說，「不應使用 HTTP GET 傳輸機敏資料」，並且「應使用 HTTP POST 方法」。 請你思考並解說這個規則是否正確。使用 POST 是否能帶來足夠的提升資安的效果，讓我應該放棄部份的 RESTful 設計並這麼做? 考量在確實是 GET 語境時，我是否會因為使用 GET 而非 POST 傳送機敏資料而曝露在風險之中?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 開發安全指引中「不應使用 HTTP GET 傳輸機敏資料，應改用 POST」的規則，其核心精神是為了防止機敏資訊因 GET 的特性而暴露在 URL 中，這在方向上是正確的，但此規則本身是一個過於簡化的論述，可能導致開發者產生「POST 本身就是安全的」此一危險的誤解。
-{% end %}
+{% </chat> %}
 
 將資料擷取（GET 語境）的操作改用 POST 方法，雖然能避免資料出現在 URL、瀏覽器歷史紀錄與伺服器日誌中，從而降低了*資料暴露*的風險，但這並非真正的*傳輸安全*。在未使用 HTTPS 的情況下，無論是 GET 還是 POST，其傳輸的資料均為明文，可被輕易攔截[^38][^49]。真正的傳輸安全必須依賴 HTTPS 加密[^52][^77]。
 
@@ -93,7 +93,7 @@ POST 請求旨在向伺服器*提交*資料，通常用於*建立*新資源或�
 
 無論是 GET 還是 POST，只要是透過標準的 HTTP 協定傳輸，所有資料（包括 URL、標頭和主體）都是未加密的明文[^38][^49][^95]。攻擊者若處於網路中間位置（Man-in-the-Middle），可以輕易地使用封包分析工具（如 Wireshark）攔截並讀取所有傳輸內容[^38][^43][^93]。
 
-{{ cr(body="因此，在 HTTP 下，POST 與 GET 一樣不安全。") }}認為 POST 能提供傳輸層級的安全性是一個極其危險的誤解。
+{% <cr> %}因此，在 HTTP 下，POST 與 GET 一樣不安全。{% </cr> %}認為 POST 能提供傳輸層級的安全性是一個極其危險的誤解。
 
 ### 真正的解決方案：**HTTPS** (HTTP over TLS)
 

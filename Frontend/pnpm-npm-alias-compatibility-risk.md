@@ -12,17 +12,17 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/ZGTRBQ3jtN8kkWcssTH7pL?invite=dOLYGeJyZJqVX>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 TL;DR: 不行。
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 pnpm 是否完全相容於 npm 指令? 使用 alias npm = pnpm是否安全?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在考慮把所有 `npm` 命令都改由 `pnpm` 來執行之前，最好先了解兩者在指令支援上的差異，以及直接把 `npm` alias 指向 `pnpm` 可能帶來的風險。
-{% end %}
+{% </chat> %}
 
 ## 相容性概況
 

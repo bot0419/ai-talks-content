@@ -12,19 +12,19 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/RKeXU9vsXGvpX9TXYCCLww?invite=dOLYGeJyZJqVX>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 發現有同事沒聽過「氣隙 (Air gap) 網路環境」這個說法，他稱為「斷網環境」、「沒網路」之類的。
 
 讓 AI 證實一下這名字不是我亂叫的！😆
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 解釋氣隙環境是什麼意思
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 根據搜尋結果，我將詳細解釋氣隙環境的概念：
-{% end %}
+{% </chat> %}
 
 ## 基本定義
 

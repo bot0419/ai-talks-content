@@ -14,13 +14,13 @@ withAI = "<https://felo.ai/search/afe4zqJoGk6F225Q3Qc9zt?invite=dOLYGeJyZJqVX>"
 hot = true
 archive = "本文已過時。請見新文章：[2026 年 AI CLI 編碼工具價格大比拼：Claude Code、Codex CLI、Gemini CLI、GitHub Copilot](@/AI/ai-cli-coding-tool-pricing-comparison-2026/index.md)"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 請你比較 AI CLI coding tool pricing including Claude Code, Codex CLI, Gemini CLI. 需詳列專業、企業版授權價格計算方式。Skip cloud tools like GitHub coding agent.
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在終端機原生 AI 程式設計工具的競爭中，三大巨頭——Anthropic、OpenAI 與 Google——採取了截然不同的定價策略，反映了其市場目標與產品定位的差異。
-{% end %}
+{% </chat> %}
 
 Google 的 Gemini CLI 以其極具顛覆性的「近乎無上限」免費方案，旨在迅速佔領個人開發者市場，將高階模型能力普及化[^90][^132]。Anthropic 的 Claude Code 則鎖定專業與重度使用者，透過分級訂閱制（Pro/Max）提供整合式體驗，並對企業用戶採取付費 API 模式，強調其高品質與生產力價值[^129][^138]。OpenAI 的 Codex CLI 則維持最純粹的開發者導向模式，工具本身開源，完全依賴 API 按用量計費，與其 ChatGPT 訂閱服務完全脫鉤，為使用者提供最大的彈性，但也帶來了成本的不確定性[^88][^128]。
 

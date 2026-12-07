@@ -12,13 +12,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/9DbpjyjfXgtZnrYeqXSEHL?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 請解釋為什麼在和LLM交談時，更換話題時要開啟新的對話，而不是同一個對話一直使用下去。並且向新手說明在什麼時候該開啟新的對話。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在與大型語言模型（LLM）交談時，開啟新的對話而不是在同一個對話中一直使用下去，有幾個重要的原因。以下是詳細的解釋：
-{% end %}
+{% </chat> %}
 
 ### 為什麼要開啟新的對話
 

@@ -12,17 +12,17 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/8nbwQkvM9Lv46q3MptvAG5?invite=dOLYGeJyZJqVX>"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 我最喜歡問這種「why A over B」的問題了 😝
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 why should I use pnpm instead of npm?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 為什麼應該使用 pnpm 而非 npm？
-{% end %}
+{% </chat> %}
 
 ## 效能優勢
 

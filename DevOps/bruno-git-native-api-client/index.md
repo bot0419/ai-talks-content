@@ -21,7 +21,7 @@ banner = "preview.png"
   id = "akevliwoyh6z00bf"
 +++
 
-[Bruno](https://www.usebruno.com/) 是一款開源的 API 客戶端，撰文時在 GitHub 上累積超過 42,100 顆星。它和 Postman、Insomnia 做的事情一樣，讓開發者測試和管理 API 請求，但在一個根本性的問題上走了完全相反的路，{{ cg(body="API Collection 的資料存在你的檔案系統裡，用 Git 做版本控制，不需要帳號，不需要雲端同步") }}。這篇文章會拆解 Bruno 的設計選擇、它的 DSL 演化故事，以及我對「工具該不該知道你在做什麼」這個問題的想法。
+[Bruno](https://www.usebruno.com/) 是一款開源的 API 客戶端，撰文時在 GitHub 上累積超過 42,100 顆星。它和 Postman、Insomnia 做的事情一樣，讓開發者測試和管理 API 請求，但在一個根本性的問題上走了完全相反的路，{% <cg> %}API Collection 的資料存在你的檔案系統裡，用 Git 做版本控制，不需要帳號，不需要雲端同步{% </cg> %}。這篇文章會拆解 Bruno 的設計選擇、它的 DSL 演化故事，以及我對「工具該不該知道你在做什麼」這個問題的想法。
 
 ---
 
@@ -35,15 +35,15 @@ banner = "preview.png"
 
 ## Postman 砍掉本地模式之後
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 我以前都是用 Postman 來測試 API
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 Postman 在 2023 年把本地模式砍了  
 強制你建帳號同步到雲端  
 Bruno 就是因為這件事誕生的  
-{% end %}
+{% </chat> %}
 
 Bruno 的誕生和 Postman 的一個決策直接相關。2023 年，Postman 關閉了 Scratchpad 功能，也就是本地模式，強制所有使用者建立帳號並將資料同步到雲端伺服器。對於處理內部 API、攜帶敏感 token 的企業開發者來說，這等於是要求他們把 API 端點、認證資訊、測試資料全部交給第三方託管。Insomnia 後來也做了類似的轉向。
 
@@ -80,7 +80,7 @@ Bruno 的 Manifesto 裡有一段話讓我印象深刻。創辦人 Anoop M D 描�
 Bruno 最初為了儲存 API 請求，設計了自己的領域特定語言（DSL），叫做 Bru。Bru 語言的語法大致長這樣：
 
 ```
-get {
+{% raw %}get {
   url: https://api.github.com/users/usebruno
 }
 
@@ -88,7 +88,7 @@ headers {
   content-type: application/json
   Authorization: Bearer topsecret
   ~transaction-id: {{transactionId}}
-}
+}{% endraw %}
 ```
 
 其中 `~` 前綴代表該項目已停用。這個設計解決了「如何在純文字中標記啟用和停用狀態」的問題，算是一個巧妙的語法選擇。
@@ -97,15 +97,15 @@ Anoop 在 [GitHub Discussion #360][gh-discussion] 中解釋了為什麼要自製
 
 但在經歷了兩年的實際使用和三次大幅修改之後，Anoop 在 2026 年 1 月做了一個決定，承認 YAML 才是正確的選擇。Bruno v3.0.0 開始全面支援 YAML 格式。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 我覺得 Anoop 的這個決定很有意思  
 花了好幾個月設計 Bru 語言  
 引入了 Ohm 解析器框架  
 經歷三次大改版  
 最後說「YAML 才對」  
-{% end %}
+{% </chat> %}
 
-這個轉向背後有一個比語法偏好更深層的原因，{{ cg(body="工具生態的力量大於語法設計的優雅") }}。YAML 擁有現成的語法高亮、linting 工具、JSON Schema 驗證、CI/CD pipeline 整合支援。自製 DSL 再怎麼簡潔，都需要從零建立這些配套。
+這個轉向背後有一個比語法偏好更深層的原因，{% <cg> %}工具生態的力量大於語法設計的優雅{% </cg> %}。YAML 擁有現成的語法高亮、linting 工具、JSON Schema 驗證、CI/CD pipeline 整合支援。自製 DSL 再怎麼簡潔，都需要從零建立這些配套。
 
 社群裡有人建議過用 JavaScript 來儲存 API 請求：
 
@@ -160,7 +160,7 @@ JavaScript 腳本執行採用**沙箱機制**。預設的 Safe Mode 會隔離檔
 
 秘密管理提供三種策略：Secret Variables（加密儲存在 Collection 中）、`.env` 檔案（可加入 `.gitignore` 避免提交），以及整合外部 Secret Manager，包含 AWS Secrets Manager、Azure Key Vault、HashiCorp Vault。測試報告中的秘密值會自動被遮蔽。
 
-{{ cg(body="Bruno 選擇完全不知道你在做什麼") }}。這和 Postman 的設計方向截然不同。Postman 知道你的 API 端點、你的 token、你的測試資料，因為這些全部同步到它的伺服器。Bruno 的所有資料都留在你的檔案系統上，團隊協作透過 Git 完成，Bruno 的伺服器不參與任何資料傳輸。
+{% <cg> %}Bruno 選擇完全不知道你在做什麼{% </cg> %}。這和 Postman 的設計方向截然不同。Postman 知道你的 API 端點、你的 token、你的測試資料，因為這些全部同步到它的伺服器。Bruno 的所有資料都留在你的檔案系統上，團隊協作透過 Git 完成，Bruno 的伺服器不參與任何資料傳輸。
 
 從安全的角度看，減少資料暴露面本身就是一種防護策略。如果工具根本不持有你的資料，它就不可能洩漏你的資料。
 
@@ -176,27 +176,27 @@ Bruno v3 加入了 AI Agent 整合功能，支援 Cursor、VS Code with GitHub C
 
 Bruno 的核心功能以 MIT 授權開源，免費版已經涵蓋大部分個人開發者需要的功能。Pro 版每位使用者每月 6 美元（年繳），增加深度 Git 整合 UI（包含 commit、push、branching、merge conflict resolution 的 GUI 操作）和 48 小時支援 SLA。Ultimate 版每位使用者每月 11 美元（年繳），增加 SAML SSO、SCIM 和 24 小時 SLA。
 
-免費版中，Git 操作限於 init、diff、pull、clone 等基礎功能，進階的 commit 和 push GUI 操作需要 Pro 版。但如果習慣使用終端機，免費版搭配 Git CLI 就能完成所有工作，{{ cg(body="付費版的價值主要在 GUI 層面的便利性，而非功能上的限制") }}。
+免費版中，Git 操作限於 init、diff、pull、clone 等基礎功能，進階的 commit 和 push GUI 操作需要 Pro 版。但如果習慣使用終端機，免費版搭配 Git CLI 就能完成所有工作，{% <cg> %}付費版的價值主要在 GUI 層面的便利性，而非功能上的限制{% </cg> %}。
 
 ## 現階段的限制
 
-Bruno 目前還有幾個值得留意的限制。{{ cr(body="開源版本的 GUI Git 整合停在基礎操作") }}，團隊規模較大時，每個人都需要熟悉 Git CLI 才能順暢協作。{{ cr(body="OpenCollection 規範仍在早期階段，生態系支援有限") }}。此外，從 Postman 遷移的匯入功能雖然存在，但 Collection 結構的差異可能需要手動調整。
+Bruno 目前還有幾個值得留意的限制。{% <cr> %}開源版本的 GUI Git 整合停在基礎操作{% </cr> %}，團隊規模較大時，每個人都需要熟悉 Git CLI 才能順暢協作。{% <cr> %}OpenCollection 規範仍在早期階段，生態系支援有限{% </cr> %}。此外，從 Postman 遷移的匯入功能雖然存在，但 Collection 結構的差異可能需要手動調整。
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 研究完 Bruno 之後我的感想是  
 它做對了一件事  
 就是把 API Collection 從「應用程式的資料」變成「原始碼的一部分」  
 聽起來很簡單  
 但這個選擇改變了整個協作模型  
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="yuna") %}
+{% <chat speaker="yuna"> %}
 至於 Bru 到 YAML 的故事  
 我覺得最有價值的部分是 Anoop 願意承認自己錯了  
 在開源專案裡  
 承認一個投入了兩年心血的設計決策需要被推翻  
 這需要的勇氣比寫一個新的解析器還多  
-{% end %}
+{% </chat> %}
 
 [manifesto]: https://docs.usebruno.com/introduction/manifesto "Manifesto - Bruno Docs"
 [gh-discussion]: https://github.com/usebruno/bruno/discussions/360 "Why a domain specific language? · usebruno/bruno · Discussion #360 · GitHub"

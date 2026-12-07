@@ -12,13 +12,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/QnydUiUwqnYmsYCs5fkPrh?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 對外行人解釋 mastodon 聯邦宇宙，它和 twitter 及 threads 的區別為何，大家為什麼選擇它。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 首先，Mastodon 是一個去中心化的社交媒體平台，屬於聯邦宇宙（Fediverse）的一部分。用戶可以在不同的「實例」（即伺服器）上註冊賬號，這些實例又可以與其他實例互通。這與傳統的社交平台如 Twitter 和 Threads 顯著不同，因為這些平台都是由單一公司集中管理和控制，而 Mastodon 則強調用戶的控制權和數據安全。
-{% end %}
+{% </chat> %}
 
 ## **Mastodon 與 Twitter 和 Threads 的區別**
 
@@ -27,9 +27,9 @@ withAI = "<https://felo.ai/search/QnydUiUwqnYmsYCs5fkPrh?invite=dOLYGeJyZJqVX>"
   - **Twitter 和 Threads**: 這些平台由單一公司管理，用戶的數據存儲在公司擁有的伺服器上，使用條款和內容推薦算法完全由平台決定。
 
 - **內容呈現**:
-  {% alert(edit=true) %}
+  {% <alert edit={true}> %}
   Mastodon 時間軸是以時間排序，沒有奇妙演算法幫你決定你該看什麼。
-  {% end %}
+  {% </alert> %}
 
   - **Mastodon**: 提供多種時間軸，讓用戶可以查看本伺服器的公開發布（本地時間軸）以及所有參與伺服器的消息（聯合時間軸）。用戶控制所看到的內容，而非被算法決定[^3][^4][^5]。
   - **Twitter 和 Threads**: 使用算法驅動的時間軸，推薦用戶可能感興趣的內容，經常導致「回音室」效應，即只能看到與自己觀點相同的內容。
@@ -57,13 +57,13 @@ withAI = "<https://felo.ai/search/QnydUiUwqnYmsYCs5fkPrh?invite=dOLYGeJyZJqVX>"
 [^8]: [速览推特的去中心化挑战者：Lens、Mastodon 与 nostr - Foresight News](https://foresightnews.pro/article/detail/22134)
 [^10]: [Mastodon（开源 Twitter 替代品）初学者指南（一）_大数跨境｜跨境从业者专属的媒体平台](https://m.10100.com/article/21945)
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 Mastodon 的去中心化特性如何影響用戶的社交體驗？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 Mastodon 的「去中心化」特性為用戶的社交體驗帶來了與傳統中心化社交平台（如 Twitter 或 Threads）截然不同的運作模式。這些特性不僅改變了用戶如何選擇和參與社交空間，還解決了許多在中心化平台中常見的限制與問題。
-{% end %}
+{% </chat> %}
 
 ## **Mastodon 的去中心化運作模式**
 
@@ -87,13 +87,13 @@ Mastodon 是基於 *ActivityPub* 協議運行的去中心化社交網絡，這�
 
 2. **減少商業化與廣告壓力**：
    與依賴廣告收入的 Twitter 不同，Mastodon 完全不受商業廣告影響，主要依靠眾籌支持運作。這使得用戶的互動不會被演算法驅動的廣告干擾，社交體驗更專注於真實內容和興趣[^12][^16]。
-   {% alert(edit=true) %}
+   {% <alert edit={true}> %}
    這點非常重要。
 
    當一個社群平台是以廣告收入支撐時，它為了提高收入，會開始想方設法吸引你的注意力、追蹤你的喜好。廣告商法對用戶來說就是個悲哀。用戶想要什麼？一個能好好社交的地方，而不是一個會上癮，把時間、注意力都花在上面的地方。
 
    記住，**當你沒有付錢的時候，你就是商品，而不是客戶。**
-   {% end %}
+   {% </alert> %}
 
 3. **抗審查性**：
    Mastodon 的去中心化本質提升了社交網絡的抗審查能力，因為任何單一實例的封禁僅影響該實例的範圍。例如，用戶即使被某個伺服器封鎖，也可以切換到另一個實例而無需完全放棄其社交網絡[^12][^17]。

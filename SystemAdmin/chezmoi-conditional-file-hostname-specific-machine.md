@@ -12,7 +12,7 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/92aYu5ejeuAzFQLtJH6YNM?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 I'm using chezmoi, I need to add a file that only apply to specific machine.
 
 The file is `~/.local/bin/brave` and the condition is `if eq .chezmoi.hostname "Jim-Fedora"`.
@@ -20,9 +20,9 @@ The file is `~/.local/bin/brave` and the condition is `if eq .chezmoi.hostname "
 My chezmoi dotfile repo was used on several different machine, this file MUST NOT apply on other machine.
 
 Please research and teach me how to do this.
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 
 要在 `chezmoi` 中管理一個僅適用於特定機器的檔案，主要有兩種策略。
 
@@ -31,7 +31,7 @@ Please research and teach me how to do this.
 第二種方法是將檔案本身轉換為樣板，並在其中嵌入條件邏輯。透過這種方式，只有在滿足特定條件時（例如，主機名稱匹配），樣板才會產生內容；否則，它會產生一個空字串，`chezmoi` 會將此視為刪除目標檔案的指令，從而確保該檔案不會存在於其他機器上。
 
 對於僅控制檔案是否存在的需求，`.chezmoiignore` 方法通常更為清晰和具宣告性。
-{% end %}
+{% </chat> %}
 
 `chezmoi` 的核心功能之一是其強大的樣板系統，它能讓您跨多個異質環境管理您的 dotfiles[^10][^40][^41]。當您需要一個檔案（例如一個可執行腳本）只存在於某一台特定機器時，您可以利用這個樣板系統來實現精確控制[^28][^59]。
 
@@ -57,10 +57,10 @@ Please research and teach me how to do this.
     在 `.chezmoiignore` 檔案中，加入以下內容。這段程式碼使用 `ne` (not equal) 函式來檢查當前機器的 `.chezmoi.hostname` 是否 *不是* `Jim-Fedora`。如果是，則將 `brave` 腳本的路徑加入忽略列表[^51]。
 
     ```go
-    {{/* 在所有非 Jim-Fedora 的機器上忽略 brave 腳本 */}}
+{% raw %}    {{ 在所有非 Jim-Fedora 的機器上忽略 brave 腳本 }}
     {{ if ne .chezmoi.hostname "Jim-Fedora" -}}
     .local/bin/brave
-    {{- end }}
+    {{- end }}{% endraw %}
     ```
 
     *注意：`.chezmoiignore` 中的路徑是相對於 `chezmoi` 來源目錄的目標路徑。*
@@ -89,17 +89,17 @@ Please research and teach me how to do this.
     使用 `chezmoi edit ~/.local/bin/brave` 來編輯這個新建立的樣板檔案[^51]。將其內容修改為如下結構：
 
     ```go
-    {{ if eq .chezmoi.hostname "Jim-Fedora" -}}
+{% raw %}    {{ if eq .chezmoi.hostname "Jim-Fedora" -}}
     #!/bin/sh
     # 這是 brave 腳本的內容
     # 只有在 Jim-Fedora 主機上才會產生這段內容
     echo "This is the brave script running on Jim-Fedora"
     exit 0
-    {{- end }}
+    {{- end }}{% endraw %}
     ```
 
-    - `{{ if eq .chezmoi.hostname "Jim-Fedora" }}`：這個條件判斷只有在主機名稱完全匹配時才為真[^50]。
-    - `{{- end }}`：`{{-` 和 `-}}` 中的連字號 `-` 用於去除樣板標籤前後的空白字元（包含換行符），確保在條件不滿足時，檔案內容是完全空的[^50][^51]。
+    - {% raw %}`{{ if eq .chezmoi.hostname "Jim-Fedora" }}`{% endraw %}：這個條件判斷只有在主機名稱完全匹配時才為真[^50]。
+    - {% raw %}`{{- end }}`{% endraw %}：{% raw %}`{{-`{% endraw %} 和 `-}}` 中的連字號 `-` 用於去除樣板標籤前後的空白字元（包含換行符），確保在條件不滿足時，檔案內容是完全空的[^50][^51]。
 
 3. **套用變更：**
     執行 `chezmoi apply`。在 `Jim-Fedora` 上，`~/.local/bin/brave` 將會被建立並包含腳本內容。在任何其他機器上，由於樣板產生空字串，`chezmoi` 將確保 `~/.local/bin/brave` 檔案不存在。
@@ -125,9 +125,9 @@ Please research and teach me how to do this.
     - **主樣板檔案** (`private_dot_local/bin/brave.tmpl`)：
 
       ```go
-      {{ if eq .chezmoi.hostname "Jim-Fedora" -}}
+{% raw %}      {{ if eq .chezmoi.hostname "Jim-Fedora" -}}
       {{   include ".brave_script_for_fedora" -}}
-      {{- end }}
+      {{- end }}{% endraw %}
       ```
 
 2. 當您執行 `chezmoi apply` 時，`chezmoi` 會處理 `private_dot_local/bin/brave.tmpl`。在 `Jim-Fedora` 上，它會將 `.brave_script_for_fedora` 的內容包含進來並建立目標檔案。在其他機器上，它會產生空內容並移除目標檔案[^51]。
@@ -145,7 +145,7 @@ Please research and teach me how to do this.
 在套用變更之前，您可以使用以下 `chezmoi` 命令來驗證您的設定是否正確：
 
 - `chezmoi diff`：在目標機器上執行此命令，它會顯示將要建立或修改 `~/.local/bin/brave` 的差異。在其他機器上，它應該顯示移除該檔案的差異（如果它已存在）或不顯示任何內容。
-- `chezmoi execute-template`：用於快速測試樣板片段的輸出，例如 `chezmoi execute-template '{{ .chezmoi.hostname }}'`[^50][^51]。
+- `chezmoi execute-template`：用於快速測試樣板片段的輸出，例如 {% raw %}`chezmoi execute-template '{{ .chezmoi.hostname }}'`{% endraw %}[^50][^51]。
 - `chezmoi cat ~/.local/bin/brave`：在套用前預覽 `chezmoi` 將為指定檔案產生的最終內容。
 
 [^7]: [Include other files in templates · Issue #787](https://github.com/twpayne/chezmoi/issues/787)

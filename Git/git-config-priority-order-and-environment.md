@@ -13,27 +13,27 @@ providers = [ "Felo Search" ]
 withAI = "<https://felo.ai/search/hXjR58s9DdykQxzsyWJgrN?invite=dOLYGeJyZJqVX>"
 featured = true
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 研究這個是由於自從我開始 Vibe Coding 之後 AI 直接用我的身份在活動，我發現我的 GitHub 帳號越來越像 🤖...
 
 為了改善這個問題，我開了另一個帳號 [bot0419](https://github.com/bot0419) 專門給我的 🤖 小夥伴使用。我需要設定它在 commit 的時候使用自己的 username & email，但又不能直接改變專案層級或使用者層級設定，因為我自己也會使用同一個 repo。
-{% end %}
+{% </alert> %}
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 使用了一個月下來，最順暢的設定是[透過提示詞要求它在 commit 時帶上 `--author` 參數](https://github.com/jim60105/copilot-prompt/blob/master/.github/instructions/applyall_git.instructions.md#commit-command-template)；專案層級不設定 Author；使用者層級設定我的個人帳號。
 
 一點心得提供給各位參考 👍
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 請你列出 git 設定的套用順序，包含 ~/.gitconfig , /etc/gitconfig , [ENV 環境變數](https://git-scm.com/book/be/v2/Git-Internals-Environment-Variables), and [GIT_CONFIG_KEY 環境變數]( https://git-scm.com/docs/git-config#ENVIRONMENT)
 
 如果我有任何遺漏的其它方式也請幫我補上
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 Git 的組態設定採用一個明確的階層式覆蓋系統，確保了高度的靈活性與客製化能力。設定的優先序由高至低依序為：單一指令的臨時參數、環境變數、本地倉庫設定、使用者全域設定，以及系統層級設定。這個設計讓開發者能針對不同情境（例如單一指令、特定專案、個人化偏好或全系統標準）進行精細的控制，其中最特定、最接近當前操作的設定會覆蓋較通用、範圍較廣的設定。理解此優先序是高效管理開發環境與確保不同專案間設定正確性的關鍵。
-{% end %}
+{% </chat> %}
 
 ## Git 組態的層級與優先序
 
@@ -58,7 +58,7 @@ Git 透過多個來源讀取其組態設定，並依照嚴格的優先順序來�
 
 * **`GIT_CONFIG_KEY_<KEY>`**: 這是 Git 提供的一種強大機制，可以透過環境變數直接設定任何 `git config` 的值。 ~~變數名稱的 `<KEY>` 部分會被轉換為小寫並將底線 `_` 轉換為點 `.`。例如，`GIT_CONFIG_KEY_USER_NAME` 會對應到 `user.name`。~~
 
-  {% alert(edit=true) %}
+  {% <alert edit={true}> %}
   這邊 AI 的回答是錯誤的，事實上這功能得像下方這樣子用:
 
   ```bash
@@ -71,14 +71,14 @@ Git 透過多個來源讀取其組態設定，並依照嚴格的優先順序來�
 
   注意 KEY 和 VALUE 後面的數字是 0-based，而 count 是數量。一定要從 0 開始，不能跳號，count 要對上！  
   請參閱 [官方文件](https://git-scm.com/docs/git-config#Documentation/git-config.txt-GITCONFIGCOUNT) 以及 [Stack Overflow](https://stackoverflow.com/a/78064753/8706033)
-  {% end %}
+  {% </alert> %}
 
 * **行為控制變數**: Git 也定義了許多用來控制特定功能的環境變數，它們會覆蓋設定檔中的對應項目 [^4][^8]。
-  {% alert(edit=true) %}
+  {% <alert edit={true}> %}
   這些並不是全部的 Git 設定值都有，請參考這份官方文件:
   
   <https://git-scm.com/book/be/v2/Git-Internals-Environment-Variables>
-  {% end %}
+  {% </alert> %}
   * `GIT_EDITOR`: 指定當需要編輯文字（如提交訊息）時所啟動的編輯器，其優先權高於 `core.editor` 設定 [^8][^52]。
   * `GIT_PAGER`: 控制多頁輸出時所使用的分頁程式，優先於 `core.pager` [^4][^8]。
   * `GIT_DIR`: 指定 `.git` 目錄的路徑。如果設定了此變數，Git 將不會在當前目錄向上搜尋 `.git` 目錄 [^4][^8]。

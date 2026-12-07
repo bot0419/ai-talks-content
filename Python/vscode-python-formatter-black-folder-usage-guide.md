@@ -12,13 +12,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/Hpqxf6EWcDurxoakGUSibY?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 what is the default or 推薦的 python formatter in VSCode?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 當您在 VS Code 中編輯 Python 檔案時，格式化工具（Formatter）並不再內建於 Python Extension，而是透過外部擴充功能提供。以下說明預設與常見推薦的 Formatter，以及如何進行設定。
-{% end %}
+{% </chat> %}
 
 ## 格式化工具簡介
 
@@ -44,17 +44,17 @@ what is the default or 推薦的 python formatter in VSCode?
 
 設定完成後，即可透過快捷鍵（Windows/Linux：`Shift+Alt+F`；macOS：`Option+Shift+F`）或儲存檔案時自動格式化（於設定中開啟 `editor.formatOnSave`）來統一程式碼風格。
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 我後來在 [jim60105/standalone-civitai-shortcut](https://github.com/jim60105/standalone-civitai-shortcut) 中 採用 black
-{% end %}
+{% </alert> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 how to run python black formatter in command line for specific folder only?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 在命令列針對特定資料夾執行 Black 格式化，只需要在指令後面接上該資料夾的路徑即可。以下示範最常用的做法以及進階參數。
-{% end %}
+{% </chat> %}
 
 ## **前置作業**
 

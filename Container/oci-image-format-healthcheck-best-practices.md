@@ -13,13 +13,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/5iDxPKwKMsQDk8Ta6xPxNB?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 告訴我為什麼 OCI image format 不支援 HEALTHCHECK，那麼最佳實踐是什麼?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 OCI（Open Container Initiative）映像格式不支援 HEALTHCHECK 指令的主要原因與其設計理念和技術考量有關：
-{% end %}
+{% </chat> %}
 
 ## 為什麼 OCI Image Format 不支援 HEALTHCHECK？
 

@@ -12,13 +12,13 @@ providers = [ "Felo Search" ]
 [extra]
 withAI = "<https://felo.ai/search/RF5tZ3XFB9w6TZrBtcXTXM?invite=dOLYGeJyZJqVX>"
 +++
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 explain `uv sync --frozen --no-dev --no-editable`
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 `uv sync --frozen --no-dev --no-editable` 是一個用於管理 Python 專案依賴的命令，這個命令的各個選項有其特定的功能，以下是對這些選項的詳細解釋：
-{% end %}
+{% </chat> %}
 
 ## **命令選項解釋**
 
@@ -35,13 +35,13 @@ explain `uv sync --frozen --no-dev --no-editable`
 
 綜合來看，執行 `uv sync --frozen --no-dev --no-editable` 命令的目的是在不更新任何依賴版本的情況下，安裝專案的生產依賴，並且不包括開發依賴和可編輯安裝的包。這樣的做法有助於保持生產環境的穩定性和一致性，特別是在需要確保所有依賴版本不變的情況下。這對於部署和維護生產應用程式來說是非常重要的。
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 I use `uv sync --frozen --no-dev --no-editable` to install my project. I want to install this project as tool too with the same env, What's the uv tool command to do this?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="felo") %}
+{% <chat speaker="felo"> %}
 根據您的問題，您想要在使用 `uv sync --frozen --no-dev --no-editable` 安裝專案後，也將該專案作為工具安裝到相同的環境中。以下是關於這個需求的詳細說明。
-{% end %}
+{% </chat> %}
 
 ## uv sync 命令解析
 
@@ -68,10 +68,10 @@ uv tool install --system .
 
 ## 在 Docker 中的應用
 
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 這是我自己在容器中處理 uv 的方法:  
 [kohya-ss-gui.Dockerfile - jim60105/Containerfile-template](https://github.com/jim60105/Containerfile-template/blob/ccba4a92584e486d1efa061cee4f99677f0f8ce3/python/ML/kohya-ss-gui.Dockerfile#L54-L100)
-{% end %}
+{% </alert> %}
 
 如果您是在 Docker 環境中工作，您可能需要確保工具的二進制目錄在 PATH 中。您可以通過以下方式實現：
 
